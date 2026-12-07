@@ -24,15 +24,12 @@
     :root {
       --black: #11110f;
       --charcoal: #242321;
-      --charcoal-soft: #302e2a;
       --ivory: #f5f1e9;
       --ivory-deep: #ebe5da;
       --gold: #b69a63;
       --gold-light: #d3bd8d;
       --stone: #aaa398;
-      --muted: #77736b;
       --line: rgba(182,154,99,.25);
-      --white: #fffdf8;
       --heading: 'Playfair Display', Georgia, serif;
       --body: 'DM Sans', Arial, sans-serif;
       --content: 1240px;
@@ -83,7 +80,6 @@
       background: rgba(17,17,15,.94);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(182,154,99,.16);
-      transition: background .3s ease;
     }
 
     .header-inner {
@@ -279,10 +275,10 @@
       background: var(--gold);
     }
 
-    /* FORM INTRO */
+    /* FORM */
 
     .form-section {
-      padding: 95px 0 115px;
+      padding: 76px 0 0;
       background: var(--ivory);
       color: var(--charcoal);
     }
@@ -292,7 +288,7 @@
       grid-template-columns: 1fr 1fr;
       align-items: end;
       gap: 60px;
-      margin-bottom: 50px;
+      margin-bottom: 34px;
     }
 
     .form-heading .eyebrow {
@@ -320,29 +316,28 @@
     .form-rule {
       height: 1px;
       background: rgba(36,35,33,.16);
-      margin-bottom: 36px;
+      margin-bottom: 26px;
     }
 
     .form-frame {
       width: 100%;
-      overflow: hidden;
       background: #fff;
       border: 1px solid rgba(36,35,33,.10);
-      box-shadow: 0 22px 65px rgba(25,23,19,.07);
+      box-shadow: 0 18px 48px rgba(25,23,19,.06);
     }
 
     .form-frame iframe {
       display: block;
       width: 100%;
-      height: 2200px;
+      height: 1454px;
       border: 0;
       background: #fff;
     }
 
     .form-fallback {
-      padding: 22px 20px;
+      padding: 18px 20px 25px;
       text-align: center;
-      background: var(--ivory-deep);
+      background: var(--ivory);
       color: #6f685d;
       font-size: 12px;
     }
@@ -353,10 +348,10 @@
       text-underline-offset: 4px;
     }
 
-    /* PRIVACY STRIP */
+    /* PRIVACY */
 
     .privacy-strip {
-      padding: 32px 0;
+      padding: 28px 0;
       background: #eae4d9;
       border-top: 1px solid rgba(36,35,33,.08);
     }
@@ -606,12 +601,12 @@
       }
 
       .form-section {
-        padding: 70px 0 80px;
+        padding-top: 58px;
       }
 
       .form-heading {
         display: block;
-        margin-bottom: 32px;
+        margin-bottom: 27px;
       }
 
       .form-heading h2 {
@@ -619,12 +614,16 @@
       }
 
       .form-heading p {
-        margin-top: 20px;
+        margin-top: 17px;
         font-size: 12px;
       }
 
+      .form-rule {
+        margin-bottom: 20px;
+      }
+
       .form-frame iframe {
-        height: 2650px;
+        height: 1454px;
       }
 
       .privacy-inner {
@@ -676,10 +675,6 @@
         font-size: 40px;
       }
 
-      .form-frame iframe {
-        height: 2850px;
-      }
-
       .footer-main {
         grid-template-columns: 1fr;
       }
@@ -712,8 +707,6 @@
 
 <body>
 
-  <!-- HEADER -->
-
   <header class="site-header">
     <div class="container header-inner">
 
@@ -725,15 +718,20 @@
         </span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav">
         ☰
       </button>
 
-      <nav class="main-nav" id="mainNav">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">Our Perspective</a>
         <a href="services.html">Services</a>
-        <a href="enquiry.html" class="active nav-enquiry">Begin an Enquiry</a>
+        <a href="enquiry.html" class="active nav-enquiry" aria-current="page">Begin an Enquiry</a>
       </nav>
 
     </div>
@@ -741,10 +739,8 @@
 
   <main>
 
-    <!-- HERO -->
-
     <section class="enquiry-hero">
-      <div class="hero-decoration"></div>
+      <div class="hero-decoration" aria-hidden="true"></div>
 
       <div class="container">
         <div class="hero-content reveal">
@@ -771,13 +767,10 @@
       </div>
     </section>
 
-    <!-- ENQUIRY FORM -->
-
     <section class="form-section" id="project-enquiry">
       <div class="container">
 
         <div class="form-heading reveal">
-
           <div>
             <div class="eyebrow">01 — Your Project</div>
             <h2>Tell us what<br>you have in mind.</h2>
@@ -789,30 +782,30 @@
             scale and the vision behind it. Our team will take
             the conversation forward from there.
           </p>
-
         </div>
 
         <div class="form-rule"></div>
 
         <div class="form-frame reveal">
-
           <iframe
             src="https://docs.google.com/forms/d/e/1FAIpQLSfqzjxjf_LBZQ2pp4dTJvPDYC1INdzGd-zjhWlJCzLaKenuXg/viewform?embedded=true"
             title="Poshera Empyrea project enquiry form"
             width="100%"
-            height="2200"
+            height="1454"
             frameborder="0"
             marginheight="0"
             marginwidth="0"
             loading="lazy">
             Loading…
           </iframe>
-
         </div>
 
         <div class="form-fallback">
           Having trouble viewing the form?
-          <a href="https://forms.gle/KVih3MBSs551aJXE9" target="_blank" rel="noopener">
+          <a
+            href="https://forms.gle/KVih3MBSs551aJXE9"
+            target="_blank"
+            rel="noopener noreferrer">
             Open the enquiry form directly
           </a>.
         </div>
@@ -820,19 +813,15 @@
       </div>
     </section>
 
-    <!-- PRIVACY -->
-
     <section class="privacy-strip">
       <div class="container privacy-inner">
-        <span class="privacy-symbol">◇</span>
+        <span class="privacy-symbol" aria-hidden="true">◇</span>
         <p>
           Your enquiry details are used to understand and respond
           to your project requirements with discretion.
         </p>
       </div>
     </section>
-
-    <!-- CLOSING -->
 
     <section class="closing-section">
       <div class="container reveal">
@@ -857,8 +846,6 @@
 
   </main>
 
-  <!-- FOOTER -->
-
   <footer class="site-footer">
     <div class="container">
 
@@ -866,7 +853,7 @@
 
         <div class="footer-brand">
 
-          <a href="index.html" class="brand">
+          <a href="index.html" class="brand" aria-label="Poshera Empyrea home">
             <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
             <span class="brand-copy">
               <strong class="brand-name">POSHERA</strong>
@@ -916,6 +903,7 @@
 
     menuToggle.addEventListener("click", function () {
       const isOpen = mainNav.classList.toggle("open");
+
       menuToggle.setAttribute("aria-expanded", isOpen);
       menuToggle.setAttribute(
         "aria-label",
