@@ -6,26 +6,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10100e">
 
-  <title>Poshera Empyrea | Experiences. Executed With Intent.</title>
-  <meta name="description" content="Poshera Empyrea is an event management and experiential agency creating considered experiences for brands, businesses and institutions.">
+  <title>Poshera Empyrea | Event Management & Experiential Agency</title>
+
+  <meta name="description" content="Poshera Empyrea is an event management and experiential agency bringing together creative direction, planning, production coordination and execution for brands, businesses and institutions.">
+
   <meta name="robots" content="index, follow">
 
   <meta property="og:title" content="Poshera Empyrea | Experiences. Executed With Intent.">
-  <meta property="og:description" content="Event management, experiential marketing and production, thoughtfully executed.">
+  <meta property="og:description" content="Corporate events, brand experiences, exhibitions and event production, thoughtfully coordinated.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="poshera-emblem.png" type="image/png">
 
   <style>
     :root {
       --black: #10100e;
       --dark: #171714;
+      --dark-soft: #1d1c18;
       --gold: #c6a66b;
+      --gold-light: #dfc18c;
       --ivory: #f2eee5;
       --muted: #a6a197;
       --line: rgba(198,166,107,.23);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
     }
 
     * {
@@ -36,13 +45,19 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 95px;
     }
 
     body {
       background: var(--black);
       color: var(--ivory);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--sans);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     a {
@@ -50,100 +65,134 @@
       text-decoration: none;
     }
 
-    button, a {
-      -webkit-tap-highlight-color: transparent;
+    button {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 5px;
     }
 
     .topline {
       height: 3px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+      );
+      position: relative;
+      z-index: 110;
     }
+
+    /* HEADER */
 
     header {
       position: fixed;
       z-index: 100;
       top: 3px;
+      left: 0;
       width: 100%;
       padding: 24px 7%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: .35s ease;
+      transition: background .35s ease,
+                  padding .35s ease,
+                  border-color .35s ease;
     }
 
     header.scrolled {
       background: rgba(16,16,14,.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       padding-top: 15px;
       padding-bottom: 15px;
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  flex-shrink: 0;
-}
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
 
-.brand-emblem {
-  width: 46px;
-  height: 46px;
-  object-fit: cover;
-  display: block;
-  border-radius: 5px;
-  flex-shrink: 0;
-}
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      display: block;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
 
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
 
-.brand-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  line-height: 1;
-  color: var(--ivory);
-}
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--ivory);
+    }
 
-.brand-subtitle {
-  display: block;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 4px;
-  line-height: 1;
-  color: var(--gold);
-}
+    .brand-subtitle {
+      display: block;
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      line-height: 1;
+      color: var(--gold);
+    }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
     }
 
     nav a {
-      font-size: 11px;
-      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #ded9ce;
-      transition: color .3s;
+      transition: color .3s ease;
     }
 
     nav a:hover {
       color: var(--gold);
     }
 
-    .nav-cta {
+    nav .nav-cta {
       border: 1px solid var(--gold);
-      padding: 12px 18px;
+      padding: 12px 17px;
       color: var(--gold);
+      transition: background .3s ease,
+                  color .3s ease;
+    }
+
+    nav .nav-cta:hover {
+      background: var(--gold);
+      color: var(--black);
     }
 
     .menu-toggle {
@@ -153,147 +202,158 @@
       border: 0;
       font-size: 27px;
       cursor: pointer;
+      padding: 5px;
+      line-height: 1;
     }
 
-    
-.hero {
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 160px 10% 120px;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(12, 12, 11, .97) 0%,
-      rgba(12, 12, 11, .82) 43%,
-      rgba(12, 12, 11, .28) 100%
-    ),
-    linear-gradient(
-      0deg,
-      var(--black) 0%,
-      transparent 38%
-    ),
-    url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=2000&q=85')
-    center/cover;
-}
+    /* HERO */
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      ellipse at 75% 40%,
-      rgba(198,166,107,.12),
-      transparent 48%
-    );
-  pointer-events: none;
-}
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 160px 10% 120px;
+      overflow: hidden;
+      isolation: isolate;
 
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 24px;
-  border: 1px solid rgba(198,166,107,.16);
-  pointer-events: none;
-}
+      background:
+        linear-gradient(
+          90deg,
+          rgba(12,12,11,.97) 0%,
+          rgba(12,12,11,.82) 43%,
+          rgba(12,12,11,.28) 100%
+        ),
+        linear-gradient(
+          0deg,
+          var(--black) 0%,
+          transparent 38%
+        ),
+        url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=2000&q=85')
+        center/cover;
+    }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 850px;
-  animation: rise 1.1s ease both;
-}
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(
+          ellipse at 75% 40%,
+          rgba(198,166,107,.12),
+          transparent 48%
+        );
+      pointer-events: none;
+    }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 32px;
-}
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(198,166,107,.16);
+      pointer-events: none;
+    }
 
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
-}
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      animation: rise 1.1s ease both;
+    }
 
-h1 {
-  font-size: clamp(54px, 8vw, 108px);
-  line-height: 1.02;
-  letter-spacing: -2.5px;
-  max-width: 950px;
-}
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      line-height: 1.8;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
 
-h1 em {
-  color: var(--gold);
-  font-weight: 400;
-}
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
 
-.hero-description {
-  max-width: 500px;
-  color: #d0cbc1;
-  line-height: 1.9;
-  font-size: 14px;
-  margin: 32px 0 40px;
-}
+    h1 {
+      font-size: clamp(54px, 8vw, 108px);
+      line-height: 1.02;
+      letter-spacing: -2.5px;
+      max-width: 950px;
+    }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+    h1 em {
+      color: var(--gold);
+      font-weight: 400;
+    }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 17px 27px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: .35s ease;
-  border: 1px solid var(--gold);
-  text-decoration: none;
-}
+    .hero-description {
+      max-width: 500px;
+      color: #d0cbc1;
+      line-height: 1.9;
+      font-size: 14px;
+      margin: 32px 0 40px;
+    }
 
-.button.primary {
-  background: var(--gold);
-  color: var(--black);
-}
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
 
-.button.primary:hover {
-  background: var(--ivory);
-  border-color: var(--ivory);
-  transform: translateY(-3px);
-}
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px 27px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      transition: background .35s ease,
+                  color .35s ease,
+                  border-color .35s ease,
+                  transform .35s ease;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+    }
 
-.button.secondary {
-  color: var(--ivory);
-}
+    .button.primary {
+      background: var(--gold);
+      color: var(--black);
+    }
 
-.button.secondary:hover {
-  color: var(--gold);
-  transform: translateY(-3px);
-}
+    .button.primary:hover {
+      background: var(--ivory);
+      border-color: var(--ivory);
+      transform: translateY(-3px);
+    }
 
-.hero-index {
-  position: absolute;
-  z-index: 2;
-  right: 7%;
-  bottom: 65px;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 3px;
-  writing-mode: vertical-rl;
-}
+    .button.secondary {
+      color: var(--ivory);
+      background: transparent;
+    }
 
+    .button.secondary:hover {
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
 
-    section {
+    .hero-index {
+      position: absolute;
+      z-index: 2;
+      right: 7%;
+      bottom: 65px;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      writing-mode: vertical-rl;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section:not(.hero) {
       padding: 115px 10%;
     }
 
@@ -302,6 +362,7 @@ h1 em {
       text-transform: uppercase;
       letter-spacing: 4px;
       font-size: 10px;
+      line-height: 1.8;
       margin-bottom: 22px;
     }
 
@@ -313,7 +374,10 @@ h1 em {
 
     .section-heading em {
       color: var(--gold);
+      font-weight: 400;
     }
+
+    /* INTRODUCTION */
 
     .intro {
       display: grid;
@@ -328,11 +392,21 @@ h1 em {
       color: #927344;
     }
 
+    .intro .section-heading em {
+      color: #927344;
+    }
+
     .intro-copy {
       color: #625e55;
       line-height: 2;
       font-size: 14px;
     }
+
+    .intro-copy p + p {
+      margin-top: 18px;
+    }
+
+    /* SERVICES */
 
     .services {
       background: var(--dark);
@@ -362,10 +436,11 @@ h1 em {
 
     .service-card {
       padding: 36px 30px;
-      min-height: 245px;
+      min-height: 255px;
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      transition: background .4s, transform .4s;
+      transition: background .4s ease,
+                  transform .4s ease;
     }
 
     .service-card:hover {
@@ -375,12 +450,13 @@ h1 em {
 
     .service-number {
       color: var(--gold);
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 2px;
     }
 
     .service-card h3 {
       font-size: 25px;
+      line-height: 1.3;
       margin: 28px 0 15px;
     }
 
@@ -389,6 +465,8 @@ h1 em {
       line-height: 1.8;
       font-size: 12px;
     }
+
+    /* INDUSTRIES */
 
     .industries {
       background: var(--black);
@@ -406,7 +484,7 @@ h1 em {
       gap: 20px;
       padding: 24px 5px;
       border-bottom: 1px solid var(--line);
-      transition: padding .3s;
+      transition: padding .3s ease;
     }
 
     .industry:hover {
@@ -422,12 +500,18 @@ h1 em {
       font-size: 19px;
     }
 
+    /* APPROACH */
+
     .approach {
       background: #eae4d8;
       color: var(--black);
     }
 
     .approach .section-label {
+      color: #927344;
+    }
+
+    .approach .section-heading em {
       color: #927344;
     }
 
@@ -446,10 +530,12 @@ h1 em {
     .approach-card small {
       color: #927344;
       letter-spacing: 2px;
+      font-size: 10px;
     }
 
     .approach-card h3 {
       font-size: 26px;
+      line-height: 1.3;
       margin: 20px 0 13px;
     }
 
@@ -459,11 +545,17 @@ h1 em {
       font-size: 13px;
     }
 
+    /* CONTACT */
+
     .closing {
       text-align: center;
       background:
-        linear-gradient(rgba(16,16,14,.91), rgba(16,16,14,.95)),
-        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=80') center/cover;
+        linear-gradient(
+          rgba(16,16,14,.91),
+          rgba(16,16,14,.95)
+        ),
+        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=80')
+        center/cover;
     }
 
     .closing .section-heading {
@@ -478,6 +570,12 @@ h1 em {
       margin: 25px auto 35px;
     }
 
+    .closing .section-label {
+      margin-bottom: 22px;
+    }
+
+    /* FOOTER */
+
     footer {
       padding: 55px 10% 25px;
       background: #0b0b0a;
@@ -487,6 +585,7 @@ h1 em {
     .footer-main {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 35px;
       padding-bottom: 45px;
@@ -496,8 +595,20 @@ h1 em {
       color: var(--muted);
       font-size: 12px;
       line-height: 1.9;
-      max-width: 300px;
-      margin-top: 16px;
+      max-width: 320px;
+      margin-top: 18px;
+    }
+
+    .footer-email {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 12px;
+      margin-top: 12px;
+      transition: color .3s ease;
+    }
+
+    .footer-email:hover {
+      color: var(--ivory);
     }
 
     .footer-links {
@@ -510,6 +621,11 @@ h1 em {
     .footer-links a {
       color: #c4bfb5;
       font-size: 11px;
+      transition: color .3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
     }
 
     .footer-bottom {
@@ -520,14 +636,17 @@ h1 em {
       gap: 15px;
       flex-wrap: wrap;
       color: #77736a;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 1px;
     }
+
+    /* ANIMATIONS */
 
     .reveal {
       opacity: 0;
       transform: translateY(28px);
-      transition: opacity .8s ease, transform .8s ease;
+      transition: opacity .8s ease,
+                  transform .8s ease;
     }
 
     .reveal.visible {
@@ -540,9 +659,36 @@ h1 em {
         opacity: 0;
         transform: translateY(35px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1000px) {
+      header {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      nav {
+        gap: 17px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      section:not(.hero) {
+        padding-left: 7%;
+        padding-right: 7%;
+      }
+
+      .service-card {
+        padding: 30px 22px;
       }
     }
 
@@ -577,7 +723,7 @@ h1 em {
         font-size: 12px;
       }
 
-      .nav-cta {
+      nav .nav-cta {
         text-align: center;
       }
 
@@ -586,7 +732,7 @@ h1 em {
         background-position: 60% center;
       }
 
-      section {
+      section:not(.hero) {
         padding: 85px 7%;
       }
 
@@ -611,42 +757,80 @@ h1 em {
       .section-note {
         margin-top: 22px;
       }
+
+      footer {
+        padding-left: 7%;
+        padding-right: 7%;
+      }
     }
+
+    /* MOBILE */
 
     @media (max-width: 520px) {
       .brand {
-  gap: 9px;
-}
+        gap: 9px;
+      }
 
-.brand-emblem {
-  width: 38px;
-  height: 38px;
-}
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+      }
 
-.brand-name {
-  font-size: 17px;
-  letter-spacing: 1.5px;
-}
+      .brand-name {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+      }
 
-.brand-subtitle {
-  font-size: 7px;
-  letter-spacing: 3px;
-}
+      .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 3px;
+      }
 
       .hero {
         min-height: 90svh;
+        padding: 135px 7% 95px;
+        background-position: 60% center;
+      }
+
+      .hero::after {
+        inset: 12px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 25px;
       }
 
       h1 {
-        font-size: 53px;
+        font-size: clamp(48px, 13vw, 62px);
+        letter-spacing: -1.5px;
       }
 
       .hero-description {
         font-size: 13px;
+        margin: 25px 0 30px;
+      }
+
+      .actions {
+        flex-direction: column;
       }
 
       .button {
         width: 100%;
+        text-align: center;
+      }
+
+      .hero-index {
+        display: none;
+      }
+
+      section:not(.hero) {
+        padding: 75px 7%;
+      }
+
+      .section-heading {
+        font-size: 37px;
       }
 
       .service-grid {
@@ -655,21 +839,52 @@ h1 em {
 
       .service-card {
         min-height: auto;
+        padding: 30px 24px;
       }
 
-      .hero-index {
-        display: none;
+      .service-card h3 {
+        margin-top: 20px;
+      }
+
+      .industry {
+        padding: 21px 3px;
+      }
+
+      .approach-grid {
+        margin-top: 40px;
+      }
+
+      .closing .section-heading {
+        font-size: 36px;
+      }
+
+      footer {
+        padding: 45px 7% 22px;
       }
 
       .footer-main {
         flex-direction: column;
       }
+
+      .footer-links {
+        gap: 18px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
+      }
     }
 
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
 
@@ -682,20 +897,35 @@ h1 em {
 </head>
 
 <body>
+
   <div class="topline"></div>
 
+  <!-- HEADER -->
   <header id="header">
-    <a href="#home" class="brand">
-  <img src="poshera-emblem.png" alt="Poshera Empyrea" class="brand-emblem">
-  <span class="brand-copy">
-    <strong class="brand-name">POSHERA</strong>
-    <small class="brand-subtitle">E M P Y R E A</small>
-  </span>
-</a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a href="#home" class="brand" aria-label="Poshera Empyrea home">
+      <img
+        src="poshera-emblem.png"
+        alt="Poshera Empyrea emblem"
+        class="brand-emblem"
+      >
 
-    <nav id="navigation">
+      <span class="brand-copy">
+        <strong class="brand-name">POSHERA</strong>
+        <small class="brand-subtitle">E M P Y R E A</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-controls="navigation"
+      aria-expanded="false"
+      type="button"
+    >☰</button>
+
+    <nav id="navigation" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
@@ -703,221 +933,446 @@ h1 em {
       <a href="#approach">Our Approach</a>
       <a href="#contact" class="nav-cta">Start a Conversation</a>
     </nav>
+
   </header>
 
+  <!-- MAIN CONTENT -->
   <main>
-    <div class="hero-content">
-  <div class="eyebrow">Corporate Events · Brand Experiences · Production</div>
 
-  <h1>
-    Experiences.<br>
-    <em>Executed</em><br>
-    with intent.
-  </h1>
+    <!-- HERO -->
+    <section class="hero" id="home">
 
-  <p class="hero-description">
-    From corporate gatherings and brand activations to institutional
-    programmes, we bring planning, creative direction and production
-    coordination together to shape meaningful experiences.
-  </p>
+      <div class="hero-content">
 
-  <div class="actions">
-    <a href="#contact" class="button primary">Start a Project ↗</a>
-    <a href="#services" class="button secondary">Explore Our Capabilities</a>
-  </div>
-</div>
-      <div class="hero-index">CORPORATE · BRAND · INSTITUTIONAL</div>
+        <div class="eyebrow">
+          Corporate Events · Brand Experiences · Production
+        </div>
+
+        <h1>
+          Experiences.<br>
+          <em>Executed</em><br>
+          with intent.
+        </h1>
+
+        <p class="hero-description">
+          From corporate gatherings and brand activations to institutional
+          programmes, we bring planning, creative direction and production
+          coordination together to shape meaningful experiences.
+        </p>
+
+        <div class="actions">
+          <a href="#contact" class="button primary">
+            Start a Project ↗
+          </a>
+
+          <a href="#services" class="button secondary">
+            Explore Our Capabilities
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-index">
+        CORPORATE · BRAND · INSTITUTIONAL
+      </div>
+
     </section>
 
+    <!-- INTRODUCTION -->
     <section class="intro" id="about">
+
       <div class="reveal">
-        <div class="section-label">The Poshera Perspective</div>
+
+        <div class="section-label">
+          The Poshera Perspective
+        </div>
+
         <h2 class="section-heading">
           More than an event.<br>
           <em>A considered experience.</em>
         </h2>
+
       </div>
+
       <div class="intro-copy reveal">
+
         <p>
-          Every meaningful event begins with an intention. A message to
-          communicate, a relationship to build, a milestone to celebrate
+          Every meaningful event begins with a purpose. A message to
+          communicate, a relationship to strengthen, a milestone to mark
           or an audience to bring together.
         </p>
-        <br>
+
         <p>
-          Poshera Empyrea approaches event management through thoughtful
-          planning, creative direction and coordinated execution.
-          We aim to make every detail contribute to the larger experience.
+          Poshera Empyrea approaches event management as a coordinated
+          process of thinking, planning and delivery. We work to bring
+          creative direction, operational requirements and the finer
+          details together around the objectives of each project.
         </p>
+
+        <p>
+          Our focus is not simply on putting an event together, but on
+          making sure every element contributes to the experience
+          it is intended to create.
+        </p>
+
       </div>
+
     </section>
 
+    <!-- SERVICES -->
     <section class="services" id="services">
+
       <div class="section-top reveal">
+
         <div>
-          <div class="section-label">What We Do</div>
-          <h2 class="section-heading">Ideas shaped into <em>experiences.</em></h2>
+          <div class="section-label">Our Capabilities</div>
+
+          <h2 class="section-heading">
+            Ideas shaped into <em>experiences.</em>
+          </h2>
         </div>
+
         <p class="section-note">
-          An integrated approach to planning, production and execution
-          across different event formats.
+          An integrated approach to event planning, creative coordination,
+          production and execution across different formats.
         </p>
+
       </div>
 
       <div class="service-grid">
+
         <article class="service-card reveal">
           <div class="service-number">01 / CORPORATE</div>
           <h3>Corporate & MICE</h3>
-          <p>Conferences, leadership meets, annual celebrations, awards, dealer meets and corporate gatherings.</p>
+          <p>
+            Conferences, leadership summits, annual days, award ceremonies,
+            dealer meets and corporate gatherings.
+          </p>
         </article>
 
         <article class="service-card reveal">
           <div class="service-number">02 / BRAND</div>
           <h3>Brand & Experiential</h3>
-          <p>Brand activations, product launches, promotional campaigns and audience engagement experiences.</p>
+          <p>
+            Brand activations, product launches, promotional campaigns
+            and audience engagement experiences.
+          </p>
         </article>
 
         <article class="service-card reveal">
           <div class="service-number">03 / EXHIBITIONS</div>
           <h3>Exhibitions & Special Events</h3>
-          <p>Exhibitions, trade shows, summits, public events and institutional programmes.</p>
+          <p>
+            Trade shows, exhibitions, summits, public events
+            and institutional programmes.
+          </p>
         </article>
 
         <article class="service-card reveal">
           <div class="service-number">04 / SOCIAL</div>
           <h3>Weddings & Celebrations</h3>
-          <p>Weddings, private gatherings and thoughtfully curated social celebrations.</p>
+          <p>
+            Weddings, private gatherings and carefully planned
+            social celebrations.
+          </p>
         </article>
 
         <article class="service-card reveal">
           <div class="service-number">05 / PRODUCTION</div>
           <h3>Event Production</h3>
-          <p>Production planning, staging, fabrication, logistics and coordinated on-ground execution.</p>
+          <p>
+            Production planning, staging, fabrication, technical
+            coordination, logistics and on-ground execution.
+          </p>
         </article>
 
         <article class="service-card reveal">
-          <div class="service-number">06 / COLLABORATION</div>
-          <h3>Let's Build Together</h3>
-          <p>Collaborative opportunities with organisations, creative professionals and event partners.</p>
+          <div class="service-number">06 / HOSPITALITY</div>
+          <h3>Event Logistics & Hospitality</h3>
+          <p>
+            Guest management, registration, travel coordination,
+            accommodation planning and event-day hospitality.
+          </p>
         </article>
+
       </div>
+
     </section>
 
+    <!-- INDUSTRIES -->
     <section class="industries" id="industries">
+
       <div class="reveal">
-        <div class="section-label">Who We Work With</div>
-        <h2 class="section-heading">Different industries.<br><em>One thoughtful approach.</em></h2>
+
+        <div class="section-label">
+          Who We Work With
+        </div>
+
+        <h2 class="section-heading">
+          Different industries.<br>
+          <em>One thoughtful approach.</em>
+        </h2>
+
       </div>
 
       <div class="industry-list reveal">
-        <div class="industry"><h3>Corporate & Enterprise</h3><span>↗</span></div>
-        <div class="industry"><h3>Brands & Marketing Teams</h3><span>↗</span></div>
-        <div class="industry"><h3>Government & Institutions</h3><span>↗</span></div>
-        <div class="industry"><h3>Education & Hospitality</h3><span>↗</span></div>
-        <div class="industry"><h3>Private & Social Celebrations</h3><span>↗</span></div>
+
+        <div class="industry">
+          <h3>Corporate & Enterprise</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="industry">
+          <h3>Brands & Marketing Teams</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="industry">
+          <h3>Government & Institutions</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="industry">
+          <h3>Education & Hospitality</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="industry">
+          <h3>Private & Social Celebrations</h3>
+          <span>↗</span>
+        </div>
+
       </div>
+
     </section>
 
+    <!-- APPROACH -->
     <section class="approach" id="approach">
+
       <div class="reveal">
-        <div class="section-label">How We Approach Every Project</div>
-        <h2 class="section-heading">Clarity in planning.<br><em>Intent in execution.</em></h2>
+
+        <div class="section-label">
+          How We Work
+        </div>
+
+        <h2 class="section-heading">
+          Clarity in planning.<br>
+          <em>Intent in execution.</em>
+        </h2>
+
       </div>
 
       <div class="approach-grid">
+
         <article class="approach-card reveal">
           <small>01 / UNDERSTAND</small>
           <h3>Listen & Discover</h3>
-          <p>We begin by understanding your objectives, audience, expectations and the purpose behind the event.</p>
+          <p>
+            We begin by understanding your objectives, audience,
+            expectations, practical requirements and the purpose
+            behind the event.
+          </p>
         </article>
 
         <article class="approach-card reveal">
           <small>02 / DESIGN</small>
           <h3>Plan & Shape</h3>
-          <p>We develop the event direction, requirements, timelines and coordinated execution approach.</p>
+          <p>
+            We develop the event direction, identify key requirements,
+            establish timelines and build a coordinated plan
+            around the project.
+          </p>
         </article>
 
         <article class="approach-card reveal">
           <small>03 / DELIVER</small>
           <h3>Coordinate & Execute</h3>
-          <p>We work towards bringing the plan together through coordination, attention to detail and on-ground delivery.</p>
+          <p>
+            We coordinate the people, processes and project
+            requirements needed to bring the plan together,
+            with attention to detail throughout delivery.
+          </p>
         </article>
+
       </div>
+
     </section>
 
+    <!-- CONTACT -->
     <section class="closing" id="contact">
+
       <div class="reveal">
-        <div class="section-label">Begin a Conversation</div>
-        <h2 class="section-heading">Have an idea worth <em>bringing to life?</em></h2>
+
+        <div class="section-label">
+          Begin a Conversation
+        </div>
+
+        <h2 class="section-heading">
+          Have an idea worth <em>bringing to life?</em>
+        </h2>
+
         <p>
-          Tell us what you're planning, what you want to achieve
-          and how we can explore the possibilities together.
+          Tell us about your organisation, your event and what
+          you want to achieve. Let's explore the right approach
+          for your next project.
         </p>
-        <a href="mailto:CONTACT-EMAIL-TO-BE-ADDED" class="button primary">
+
+        <a
+          href="mailto:posheraempyrea@gmail.com?subject=Project%20Enquiry%20-%20Poshera%20Empyrea"
+          class="button primary"
+        >
           Discuss Your Project ↗
         </a>
+
       </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
+
     <div class="footer-main">
+
       <div>
-        <a href="#home" class="brand">POSHERA <span>EMPYREA</span></a>
-        <p>Experiences. Executed with intent.<br>Event Management · Experiential · Production</p>
+
+        <a href="#home" class="brand" aria-label="Poshera Empyrea home">
+
+          <img
+            src="poshera-emblem.png"
+            alt="Poshera Empyrea emblem"
+            class="brand-emblem"
+          >
+
+          <span class="brand-copy">
+            <strong class="brand-name">POSHERA</strong>
+            <small class="brand-subtitle">E M P Y R E A</small>
+          </span>
+
+        </a>
+
+        <p>
+          Experiences. Executed with intent.<br>
+          Event Management · Experiential · Production
+        </p>
+
+        <a
+          href="mailto:posheraempyrea@gmail.com"
+          class="footer-email"
+        >
+          posheraempyrea@gmail.com
+        </a>
+
       </div>
 
       <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
+
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="#industries">Industries</a>
         <a href="#approach">Our Approach</a>
         <a href="#contact">Contact</a>
+
       </div>
+
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.</span>
+
+      <span>
+        © <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.
+      </span>
+
       <span>CRAFTED WITH INTENT.</span>
+
     </div>
+
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script>
     const header = document.getElementById('header');
     const menuToggle = document.getElementById('menuToggle');
     const navigation = document.getElementById('navigation');
 
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 40);
+    // Header appearance on scroll
+    function updateHeader() {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', updateHeader, {
+      passive: true
     });
 
+    updateHeader();
+
+    // Mobile navigation
     menuToggle.addEventListener('click', () => {
       const isOpen = navigation.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+      );
+
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
 
+    // Close mobile navigation after selecting a link
     document.querySelectorAll('#navigation a').forEach(link => {
       link.addEventListener('click', () => {
         navigation.classList.remove('open');
+
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+
         menuToggle.textContent = '☰';
       });
     });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    // Reveal sections as they enter the screen
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+
+      const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
       });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(element => {
-      observer.observe(element);
-    });
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add('visible');
+      });
+
+    }
+
+    // Automatic copyright year
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
