@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171715">
+
+  <title>Project Enquiry | Poshera Empyrea</title>
+  <meta name="description" content="Begin a conversation with Poshera Empyrea. Share your vision for corporate events, brand experiences, conferences, celebrations and bespoke engagements.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snehsrijan.github.io/POSHERA-EMPYREA/enquiry.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Project Enquiry | Poshera Empyrea">
+  <meta property="og:description" content="A considered beginning to an experience designed with purpose.">
+  <meta property="og:url" content="https://snehsrijan.github.io/POSHERA-EMPYREA/enquiry.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #11110f;
+      --charcoal: #242321;
+      --charcoal-soft: #302e2a;
+      --ivory: #f5f1e9;
+      --ivory-deep: #ebe5da;
+      --gold: #b69a63;
+      --gold-light: #d3bd8d;
+      --stone: #aaa398;
+      --muted: #77736b;
+      --line: rgba(182,154,99,.25);
+      --white: #fffdf8;
+      --heading: 'Playfair Display', Georgia, serif;
+      --body: 'DM Sans', Arial, sans-serif;
+      --content: 1240px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--ivory);
+      font-family: var(--body);
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 100px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: rgba(17,17,15,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(182,154,99,.16);
+      transition: background .3s ease;
+    }
+
+    .header-inner {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .brand-name {
+      font-family: var(--heading);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--ivory);
+    }
+
+    .brand-subtitle {
+      font-family: var(--body);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .main-nav a {
+      color: #c5beb2;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-enquiry {
+      border: 1px solid var(--gold);
+      padding: 12px 19px;
+      color: var(--gold-light) !important;
+      transition: background .3s ease, color .3s ease;
+    }
+
+    .nav-enquiry:hover {
+      background: var(--gold);
+      color: var(--black) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--ivory);
+      cursor: pointer;
+      font-size: 25px;
+      line-height: 1;
+      padding: 8px;
+    }
+
+    /* HERO */
+
+    .enquiry-hero {
+      position: relative;
+      padding: 112px 0 94px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 80% 30%, rgba(182,154,99,.10), transparent 40%),
+        linear-gradient(120deg, #171715 0%, #1d1c19 55%, #171715 100%);
+    }
+
+    .hero-decoration {
+      position: absolute;
+      right: -100px;
+      top: 10px;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(182,154,99,.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(182,154,99,.08);
+      border-radius: 50%;
+      inset: 35px;
+    }
+
+    .hero-decoration::after {
+      inset: 75px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+    }
+
+    .enquiry-hero h1 {
+      margin-top: 30px;
+      font-family: var(--heading);
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -.8px;
+      color: var(--ivory);
+    }
+
+    .enquiry-hero h1 em {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 570px;
+      margin-top: 27px;
+      color: #bdb6aa;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 2;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 38px;
+      color: var(--stone);
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .hero-note span {
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* FORM INTRO */
+
+    .form-section {
+      padding: 95px 0 115px;
+      background: var(--ivory);
+      color: var(--charcoal);
+    }
+
+    .form-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .form-heading .eyebrow {
+      color: #907746;
+    }
+
+    .form-heading h2 {
+      margin-top: 19px;
+      font-family: var(--heading);
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    .form-heading p {
+      max-width: 420px;
+      justify-self: end;
+      color: #777167;
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .form-rule {
+      height: 1px;
+      background: rgba(36,35,33,.16);
+      margin-bottom: 36px;
+    }
+
+    .form-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(36,35,33,.10);
+      box-shadow: 0 22px 65px rgba(25,23,19,.07);
+    }
+
+    .form-frame iframe {
+      display: block;
+      width: 100%;
+      height: 2200px;
+      border: 0;
+      background: #fff;
+    }
+
+    .form-fallback {
+      padding: 22px 20px;
+      text-align: center;
+      background: var(--ivory-deep);
+      color: #6f685d;
+      font-size: 12px;
+    }
+
+    .form-fallback a {
+      color: #80683d;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* PRIVACY STRIP */
+
+    .privacy-strip {
+      padding: 32px 0;
+      background: #eae4d9;
+      border-top: 1px solid rgba(36,35,33,.08);
+    }
+
+    .privacy-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .privacy-symbol {
+      color: #927849;
+      font-size: 18px;
+    }
+
+    .privacy-inner p {
+      color: #777167;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+
+    /* CLOSING */
+
+    .closing-section {
+      position: relative;
+      padding: 105px 0;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(182,154,99,.09), transparent 55%),
+        var(--black);
+    }
+
+    .closing-section .eyebrow {
+      justify-content: center;
+    }
+
+    .closing-section h2 {
+      max-width: 750px;
+      margin: 25px auto 20px;
+      font-family: var(--heading);
+      font-size: clamp(35px, 5vw, 57px);
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .closing-section p {
+      max-width: 510px;
+      margin: 0 auto;
+      color: #a9a297;
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .closing-line {
+      width: 50px;
+      height: 1px;
+      margin: 35px auto 0;
+      background: var(--gold);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 65px 0 27px;
+      background: #171715;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 65px;
+      padding-bottom: 55px;
+    }
+
+    .footer-brand p {
+      max-width: 300px;
+      margin-top: 20px;
+      color: #938d82;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-column a,
+    .footer-column p {
+      display: block;
+      margin-bottom: 11px;
+      color: #b5aea2;
+      font-size: 12px;
+      transition: color .25s ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(182,154,99,.15);
+      color: #777168;
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    .footer-tagline {
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 9px;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .container {
+        width: min(var(--content), calc(100% - 60px));
+      }
+
+      .main-nav {
+        gap: 22px;
+      }
+
+      .form-heading {
+        gap: 35px;
+      }
+
+      .footer-main {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: calc(100% - 42px);
+      }
+
+      .header-inner {
+        min-height: 75px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+      }
+
+      .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 3px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .main-nav {
+        position: absolute;
+        display: none;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 25px 22px 30px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #171715;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        padding: 15px 4px;
+        border-bottom: 1px solid rgba(182,154,99,.12);
+      }
+
+      .main-nav .nav-enquiry {
+        margin-top: 14px;
+        text-align: center;
+        border: 1px solid var(--gold);
+      }
+
+      .enquiry-hero {
+        padding: 82px 0 70px;
+      }
+
+      .hero-decoration {
+        right: -270px;
+        top: 20px;
+        width: 400px;
+        height: 400px;
+      }
+
+      .enquiry-hero h1 {
+        font-size: clamp(43px, 11vw, 58px);
+      }
+
+      .hero-description {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .hero-note {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .form-section {
+        padding: 70px 0 80px;
+      }
+
+      .form-heading {
+        display: block;
+        margin-bottom: 32px;
+      }
+
+      .form-heading h2 {
+        font-size: 37px;
+      }
+
+      .form-heading p {
+        margin-top: 20px;
+        font-size: 12px;
+      }
+
+      .form-frame iframe {
+        height: 2650px;
+      }
+
+      .privacy-inner {
+        align-items: flex-start;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .privacy-inner p {
+        font-size: 10px;
+        line-height: 1.8;
+      }
+
+      .closing-section {
+        padding: 80px 0;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 25px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .brand-subtitle {
+        font-size: 6px;
+        letter-spacing: 2.5px;
+      }
+
+      .enquiry-hero h1 {
+        font-size: 40px;
+      }
+
+      .form-frame iframe {
+        height: 2850px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand" aria-label="Poshera Empyrea home">
+        <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
+        <span class="brand-copy">
+          <strong class="brand-name">POSHERA</strong>
+          <small class="brand-subtitle">E M P Y R E A</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Perspective</a>
+        <a href="services.html">Services</a>
+        <a href="enquiry.html" class="active nav-enquiry">Begin an Enquiry</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="enquiry-hero">
+      <div class="hero-decoration"></div>
+
+      <div class="container">
+        <div class="hero-content reveal">
+
+          <div class="eyebrow">Private Project Enquiries</div>
+
+          <h1>
+            Begin a <em>conversation.</em>
+          </h1>
+
+          <p class="hero-description">
+            Every remarkable experience begins with an idea.
+            Whether you are planning a corporate engagement, a brand
+            experience, a celebration or something entirely bespoke,
+            we would be pleased to understand your vision.
+          </p>
+
+          <div class="hero-note">
+            <span></span>
+            A considered beginning to something memorable
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ENQUIRY FORM -->
+
+    <section class="form-section" id="project-enquiry">
+      <div class="container">
+
+        <div class="form-heading reveal">
+
+          <div>
+            <div class="eyebrow">01 — Your Project</div>
+            <h2>Tell us what<br>you have in mind.</h2>
+          </div>
+
+          <p>
+            A few essentials are all we need at this stage.
+            Share the nature of your engagement, its intended
+            scale and the vision behind it. Our team will take
+            the conversation forward from there.
+          </p>
+
+        </div>
+
+        <div class="form-rule"></div>
+
+        <div class="form-frame reveal">
+
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfqzjxjf_LBZQ2pp4dTJvPDYC1INdzGd-zjhWlJCzLaKenuXg/viewform?embedded=true"
+            title="Poshera Empyrea project enquiry form"
+            width="100%"
+            height="2200"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            loading="lazy">
+            Loading…
+          </iframe>
+
+        </div>
+
+        <div class="form-fallback">
+          Having trouble viewing the form?
+          <a href="https://forms.gle/KVih3MBSs551aJXE9" target="_blank" rel="noopener">
+            Open the enquiry form directly
+          </a>.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+
+    <section class="privacy-strip">
+      <div class="container privacy-inner">
+        <span class="privacy-symbol">◇</span>
+        <p>
+          Your enquiry details are used to understand and respond
+          to your project requirements with discretion.
+        </p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+
+    <section class="closing-section">
+      <div class="container reveal">
+
+        <div class="eyebrow">The Poshera Perspective</div>
+
+        <h2>
+          Thoughtfully imagined.<br>
+          Intentionally executed.
+        </h2>
+
+        <p>
+          We believe that meaningful experiences are shaped by
+          clarity of purpose, considered planning and attention
+          to every detail.
+        </p>
+
+        <div class="closing-line"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="brand">
+            <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
+            <span class="brand-copy">
+              <strong class="brand-name">POSHERA</strong>
+              <small class="brand-subtitle">E M P Y R E A</small>
+            </span>
+          </a>
+
+          <p>
+            An event and experiential agency bringing together
+            thoughtful planning, creative direction and considered
+            execution.
+          </p>
+
+        </div>
+
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="about.html">Our Perspective</a>
+          <a href="services.html">Services</a>
+          <a href="enquiry.html">Project Enquiry</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Connect</h3>
+          <a href="mailto:posheraempyrea@gmail.com">
+            posheraempyrea@gmail.com
+          </a>
+          <p>India</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Poshera Empyrea. All rights reserved.</span>
+        <span class="footer-tagline">Experiences. Executed with Intent.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Current year
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(function (element) {
+        observer.observe(element);
+      });
+    } else {
+      revealElements.forEach(function (element) {
+        element.classList.add("visible");
+      });
+    }
+  </script>
+
+</body>
+</html>
