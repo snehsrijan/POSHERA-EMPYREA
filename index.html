@@ -80,20 +80,47 @@
     }
 
     .brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      letter-spacing: 2px;
-      color: var(--ivory);
-    }
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
 
-    .brand span {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 8px;
-      letter-spacing: 5px;
-      color: var(--gold);
-      margin-top: 4px;
-    }
+.brand-emblem {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  display: block;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--ivory);
+}
+
+.brand-subtitle {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: var(--gold);
+}
 
     nav {
       display: flex;
@@ -560,8 +587,23 @@
 
     @media (max-width: 520px) {
       .brand {
-        font-size: 20px;
-      }
+  gap: 9px;
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+}
+
+.brand-name {
+  font-size: 17px;
+  letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+  font-size: 7px;
+  letter-spacing: 3px;
+}
 
       .hero {
         min-height: 90svh;
@@ -616,9 +658,12 @@
 
   <header id="header">
     <a href="#home" class="brand">
-      POSHERA
-      <span>EMPYREA</span>
-    </a>
+  <img src="poshera-emblem.png" alt="Poshera Empyrea" class="brand-emblem">
+  <span class="brand-copy">
+    <strong class="brand-name">POSHERA</strong>
+    <small class="brand-subtitle">E M P Y R E A</small>
+  </span>
+</a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
