@@ -27,7 +27,7 @@
     html{scroll-behavior:smooth;scroll-padding-top:95px}
     body{background:var(--black);color:var(--ivory);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
     body,button,a{-webkit-tap-highlight-color:transparent}
-    body.loading,body.menu-open{overflow:hidden}
+    body.loading{overflow-x:hidden}body.menu-open{overflow:hidden}
     a{color:inherit;text-decoration:none}
     button{font:inherit}
     img,video{max-width:100%}
@@ -36,8 +36,8 @@
     .topline{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;z-index:120}
 
     /* Brand introduction */
-    .preloader{position:fixed;inset:0;z-index:9999;background:#0b0b0a;display:grid;place-items:center;visibility:visible;opacity:1;transition:opacity .7s ease,visibility .7s ease}
-    .preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+    .preloader{position:fixed;inset:0;z-index:9999;background:#0b0b0a;display:grid;place-items:center;visibility:visible;opacity:1;transition:opacity .7s ease,visibility .7s ease;animation:preloader-failsafe .7s ease 2.8s forwards}
+    .preloader.is-done{opacity:0;visibility:hidden;pointer-events:none;animation:none}
     .loader-inner{width:min(82vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center}
     .loader-emblem-wrap{width:82px;height:82px;display:grid;place-items:center;animation:emblem-arrive .8s .1s both}
     .loader-emblem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(198,166,107,.16))}
@@ -46,6 +46,7 @@
     .loader-rule{height:1px;width:100%;background:rgba(198,166,107,.18);margin-top:30px;overflow:hidden}
     .loader-progress{height:100%;width:0;background:var(--gold);animation:load-line 1.2s .2s ease forwards}
     .loader-caption{font-size:8px;letter-spacing:3px;color:#777168;margin-top:13px;animation:word-arrive .6s .45s both}
+    @keyframes preloader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
     @keyframes emblem-arrive{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
     @keyframes word-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     @keyframes load-line{to{width:100%}}
@@ -265,4 +266,156 @@
     <section class="services" id="services">
       <div class="section-top reveal">
         <div><div class="section-label">Our Capabilities</div><h2 class="section-heading">Ideas shaped into <em>experiences.</em></h2></div>
-        <p class="section-note">An integrated approach to event planning, creative coordination, production and execution across
+        <p class="section-note">An integrated approach to event planning, creative coordination, production and execution across different formats.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal"><div class="service-number">01 / CORPORATE</div><h3>Corporate &amp; MICE</h3><p>Conferences, leadership summits, annual days, award ceremonies, dealer meets and corporate gatherings.</p></article>
+        <article class="service-card reveal"><div class="service-number">02 / BRAND</div><h3>Brand &amp; Experiential</h3><p>Brand activations, product launches, promotional campaigns and audience engagement experiences.</p></article>
+        <article class="service-card reveal"><div class="service-number">03 / EXHIBITIONS</div><h3>Exhibitions &amp; Special Events</h3><p>Trade shows, exhibitions, summits, public events and institutional programmes.</p></article>
+        <article class="service-card reveal"><div class="service-number">04 / SOCIAL</div><h3>Weddings &amp; Celebrations</h3><p>Weddings, private gatherings and carefully planned social celebrations.</p></article>
+        <article class="service-card reveal"><div class="service-number">05 / PRODUCTION</div><h3>Event Production</h3><p>Production planning, staging, fabrication, technical coordination, logistics and on-ground execution.</p></article>
+        <article class="service-card reveal"><div class="service-number">06 / HOSPITALITY</div><h3>Event Logistics &amp; Hospitality</h3><p>Guest management, registration, travel coordination, accommodation planning and event-day hospitality.</p></article>
+      </div>
+    </section>
+
+    <section class="industries" id="industries">
+      <div class="reveal"><div class="section-label">Who We Work With</div><h2 class="section-heading">Different industries.<br><em>One thoughtful approach.</em></h2></div>
+      <div class="industry-list reveal">
+        <div class="industry"><h3>Corporate &amp; Enterprise</h3><span>↗</span></div>
+        <div class="industry"><h3>Brands &amp; Marketing Teams</h3><span>↗</span></div>
+        <div class="industry"><h3>Government &amp; Institutions</h3><span>↗</span></div>
+        <div class="industry"><h3>Education &amp; Hospitality</h3><span>↗</span></div>
+        <div class="industry"><h3>Private &amp; Social Celebrations</h3><span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="reveal"><div class="section-label">How We Work</div><h2 class="section-heading">Clarity in planning.<br><em>Intent in execution.</em></h2></div>
+      <div class="approach-grid">
+        <article class="approach-card reveal"><small>01 / UNDERSTAND</small><h3>Listen &amp; Discover</h3><p>We begin by understanding your objectives, audience, expectations, practical requirements and the purpose behind the event.</p></article>
+        <article class="approach-card reveal"><small>02 / DESIGN</small><h3>Plan &amp; Shape</h3><p>We develop the event direction, identify key requirements, establish timelines and build a coordinated plan around the project.</p></article>
+        <article class="approach-card reveal"><small>03 / DELIVER</small><h3>Coordinate &amp; Execute</h3><p>We coordinate the people, processes and project requirements needed to bring the plan together, with attention to detail throughout delivery.</p></article>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="reveal">
+        <div class="section-label">Begin a Conversation</div>
+        <h2 class="section-heading">Have an idea worth <em>bringing to life?</em></h2>
+        <p>Tell us about your organisation, your event and what you want to achieve. Let's explore the right approach for your next project.</p>
+        <a href="enquiry.html" class="button primary">Discuss Your Project ↗</a>
+        <p class="contact-email-note">Prefer email? <a href="mailto:posheraempyrea@gmail.com">posheraempyrea@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <a href="#home" class="brand" aria-label="Poshera Empyrea home">
+          <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
+          <span class="brand-copy"><strong class="brand-name">POSHERA</strong><small class="brand-subtitle">E M P Y R E A</small></span>
+        </a>
+        <p>Experiences. Executed with intent.<br>Event Management · Experiential · Production</p>
+        <a href="mailto:posheraempyrea@gmail.com" class="footer-email">posheraempyrea@gmail.com</a>
+      </div>
+      <div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="#industries">Industries</a><a href="#approach">Our Approach</a><a href="enquiry.html">Project Enquiry</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENT.</span></div>
+  </footer>
+
+  <script>
+    (function(){
+      const body = document.body;
+      const preloader = document.getElementById('preloader');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let loaderFinished = false;
+
+      function finishLoader(){
+        if(loaderFinished) return;
+        loaderFinished = true;
+        preloader.classList.add('is-done');
+        body.classList.remove('loading');
+        window.setTimeout(() => { preloader.hidden = true; }, 750);
+      }
+
+      // The page is never held for the video or other remote assets.
+      const loaderTimer = window.setTimeout(finishLoader, reducedMotion ? 0 : 1800);
+      window.addEventListener('load', () => {
+        window.clearTimeout(loaderTimer);
+        window.setTimeout(finishLoader, reducedMotion ? 0 : 250);
+      }, {once:true});
+
+      const header = document.getElementById('header');
+      const menuToggle = document.getElementById('menuToggle');
+      const navigation = document.getElementById('navigation');
+
+      function updateHeader(){
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', updateHeader, {passive:true});
+      updateHeader();
+
+      function closeMenu(returnFocus = false){
+        navigation.classList.remove('open');
+        body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+        if(returnFocus) menuToggle.focus();
+      }
+
+      function openMenu(){
+        navigation.classList.add('open');
+        body.classList.add('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close navigation');
+        menuToggle.textContent = '×';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        if(navigation.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      document.querySelectorAll('#navigation a').forEach(link => {
+        link.addEventListener('click', () => closeMenu());
+      });
+
+      document.addEventListener('keydown', event => {
+        if(event.key === 'Escape' && navigation.classList.contains('open')) closeMenu(true);
+      });
+
+      window.addEventListener('resize', () => {
+        if(window.innerWidth > 850) closeMenu();
+      });
+
+      const revealElements = document.querySelectorAll('.reveal');
+      if('IntersectionObserver' in window && !reducedMotion){
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {threshold:.12, rootMargin:'0px 0px -35px 0px'});
+        revealElements.forEach(element => observer.observe(element));
+      } else {
+        revealElements.forEach(element => element.classList.add('visible'));
+      }
+
+      const heroVideo = document.querySelector('.hero-video');
+      if(heroVideo){
+        heroVideo.addEventListener('error', () => { heroVideo.style.display = 'none'; });
+        const playAttempt = heroVideo.play();
+        if(playAttempt && typeof playAttempt.catch === 'function'){
+          playAttempt.catch(() => { heroVideo.style.display = 'none'; });
+        }
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
