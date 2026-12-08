@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10100e">
-  <title>Poshera Empyrea | Event Management & Experiential Agency</title>
+  <title>Poshera Empyrea | Event Management &amp; Experiential Agency</title>
   <meta name="description" content="Poshera Empyrea is an event management and experiential agency bringing together creative direction, planning, production coordination and execution for brands, businesses and institutions.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://snehsrijan.github.io/POSHERA-EMPYREA/">
@@ -18,63 +18,65 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="poshera-emblem.png" type="image/png">
   <style>
-    :root{--black:#10100e;--dark:#171714;--dark-soft:#1d1c18;--gold:#c6a66b;--gold-light:#dfc18c;--ivory:#f2eee5;--muted:#a6a197;--line:rgba(198,166,107,.23);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    :root {
+      --black:#10100e; --dark:#171714; --gold:#c6a66b; --gold-light:#dfc18c;
+      --ivory:#f2eee5; --muted:#a6a197; --line:rgba(198,166,107,.23);
+      --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif;
+    }
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:95px}
     body{background:var(--black);color:var(--ivory);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
     body,button,a{-webkit-tap-highlight-color:transparent}
-    body.loading{overflow:hidden}
+    body.loading,body.menu-open{overflow:hidden}
     a{color:inherit;text-decoration:none}
     button{font:inherit}
     img,video{max-width:100%}
     ::selection{background:var(--gold);color:var(--black)}
     :focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
-    .topline{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;z-index:110}
+    .topline{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;z-index:120}
 
-    /* INTRODUCTORY BRAND LOADER */
-    .preloader{position:fixed;inset:0;z-index:9999;background:#0b0b0a;display:grid;place-items:center;visibility:visible;opacity:1;transition:opacity .9s cubic-bezier(.77,0,.18,1),visibility .9s}
+    /* Brand introduction */
+    .preloader{position:fixed;inset:0;z-index:9999;background:#0b0b0a;display:grid;place-items:center;visibility:visible;opacity:1;transition:opacity .7s ease,visibility .7s ease}
     .preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
     .loader-inner{width:min(82vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center}
-    .loader-emblem-wrap{width:92px;height:92px;display:grid;place-items:center;opacity:0;transform:translateY(12px) scale(.92);animation:emblem-arrive 1.05s .12s cubic-bezier(.2,.75,.25,1) forwards}
+    .loader-emblem-wrap{width:82px;height:82px;display:grid;place-items:center;animation:emblem-arrive .8s .1s both}
     .loader-emblem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(198,166,107,.16))}
-    .loader-wordmark{font-family:var(--serif);font-size:clamp(22px,5vw,28px);letter-spacing:5px;font-weight:500;margin-top:20px;opacity:0;transform:translateY(10px);animation:word-arrive .8s .45s ease forwards}
-    .loader-subtitle{font-size:8px;letter-spacing:5px;color:var(--gold);margin-top:8px;opacity:0;animation:word-arrive .8s .65s ease forwards}
-    .loader-rule{height:1px;width:100%;background:rgba(198,166,107,.18);margin-top:34px;overflow:hidden;opacity:0;animation:word-arrive .5s .6s ease forwards}
-    .loader-progress{height:100%;width:0;background:var(--gold);animation:load-line 1.65s .45s cubic-bezier(.7,0,.2,1) forwards}
-    .loader-caption{font-size:8px;letter-spacing:3px;color:#777168;margin-top:13px;opacity:0;animation:word-arrive .6s .8s ease forwards}
-    @keyframes emblem-arrive{to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes word-arrive{to{opacity:1;transform:translateY(0)}}
+    .loader-wordmark{font-family:var(--serif);font-size:27px;letter-spacing:5px;font-weight:500;margin-top:18px;animation:word-arrive .7s .25s both}
+    .loader-subtitle{font-size:8px;letter-spacing:5px;color:var(--gold);margin-top:8px;animation:word-arrive .7s .35s both}
+    .loader-rule{height:1px;width:100%;background:rgba(198,166,107,.18);margin-top:30px;overflow:hidden}
+    .loader-progress{height:100%;width:0;background:var(--gold);animation:load-line 1.2s .2s ease forwards}
+    .loader-caption{font-size:8px;letter-spacing:3px;color:#777168;margin-top:13px;animation:word-arrive .6s .45s both}
+    @keyframes emblem-arrive{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+    @keyframes word-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     @keyframes load-line{to{width:100%}}
 
-    /* HEADER */
-    header{position:fixed;z-index:100;top:2px;left:0;width:100%;padding:24px 7%;display:flex;align-items:center;justify-content:space-between;transition:background .4s ease,padding .4s ease,border-color .4s ease,transform .5s ease}
-    header.scrolled{background:rgba(16,16,14,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    /* Header */
+    header{position:fixed;z-index:150;top:2px;left:0;width:100%;padding:24px 7%;display:flex;align-items:center;justify-content:space-between;transition:background .35s,padding .35s,border-color .35s}
+    header.scrolled{background:rgba(16,16,14,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;position:relative;z-index:160}
     .brand-emblem{width:46px;height:46px;object-fit:contain;display:block;flex-shrink:0}
     .brand-copy{display:flex;flex-direction:column;justify-content:center;gap:4px}
     .brand-name{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:2px;line-height:1;color:var(--ivory)}
-    .brand-subtitle{display:block;font-family:var(--sans);font-size:8px;font-weight:500;letter-spacing:4px;line-height:1;color:var(--gold)}
+    .brand-subtitle{font-family:var(--sans);font-size:8px;font-weight:500;letter-spacing:4px;line-height:1;color:var(--gold)}
     nav{display:flex;align-items:center;gap:28px}
-    nav a{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#ded9ce;transition:color .3s ease}
+    nav a{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#ded9ce;transition:color .3s}
     nav a:hover{color:var(--gold)}
-    nav .nav-cta{border:1px solid var(--gold);padding:12px 17px;color:var(--gold);transition:background .3s ease,color .3s ease}
+    nav .nav-cta{border:1px solid var(--gold);padding:12px 17px;color:var(--gold)}
     nav .nav-cta:hover{background:var(--gold);color:var(--black)}
-    .menu-toggle{display:none;background:none;color:var(--ivory);border:0;font-size:27px;cursor:pointer;padding:5px;line-height:1}
+    .menu-toggle{display:none;background:none;color:var(--ivory);border:0;font-size:30px;cursor:pointer;padding:5px;line-height:1;position:relative;z-index:170;width:44px;height:44px;place-items:center}
 
-    /* CINEMATIC VIDEO HERO */
+    /* Hero */
     .hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:160px 10% 120px;overflow:hidden;isolation:isolate;background:#111}
     .hero-media{position:absolute;inset:0;z-index:-3;overflow:hidden;background:url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat}
     .hero-video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 48%;filter:saturate(.78);transform:scale(1.055);animation:hero-film 18s ease-in-out infinite alternate}
     .hero-overlay{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,10,9,.91) 0%,rgba(10,10,9,.72) 43%,rgba(10,10,9,.28) 100%),linear-gradient(0deg,var(--black) 0%,rgba(16,16,14,.12) 38%,rgba(16,16,14,.2) 100%)}
-    .hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 38%,rgba(198,166,107,.13),transparent 48%);pointer-events:none}
-    .hero::after{content:'';position:absolute;inset:24px;border:1px solid rgba(198,166,107,.16);pointer-events:none}
+    .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 38%,rgba(198,166,107,.13),transparent 48%);pointer-events:none}
+    .hero:after{content:'';position:absolute;inset:24px;border:1px solid rgba(198,166,107,.16);pointer-events:none}
     @keyframes hero-film{from{transform:scale(1.055)}to{transform:scale(1.13)}}
     .hero-content{position:relative;z-index:2;max-width:850px}
     .hero-content>*{opacity:0;transform:translateY(25px);animation:hero-copy .85s cubic-bezier(.2,.7,.2,1) forwards}
-    .hero-content .eyebrow{animation-delay:.25s}
-    .hero-content h1{animation-delay:.42s}
-    .hero-content .hero-description{animation-delay:.62s}
-    .hero-content .actions{animation-delay:.8s}
+    .hero-content .eyebrow{animation-delay:.25s}.hero-content h1{animation-delay:.42s}
+    .hero-content .hero-description{animation-delay:.62s}.hero-content .actions{animation-delay:.8s}
     @keyframes hero-copy{to{opacity:1;transform:translateY(0)}}
     .eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;line-height:1.8;text-transform:uppercase;margin-bottom:32px}
     h1,h2,h3{font-family:var(--serif);font-weight:400}
@@ -82,44 +84,42 @@
     h1 em{color:var(--gold);font-weight:400}
     .hero-description{max-width:500px;color:#d0cbc1;line-height:1.9;font-size:14px;margin:32px 0 40px}
     .actions{display:flex;flex-wrap:wrap;gap:15px}
-    .button{display:inline-flex;align-items:center;justify-content:center;padding:17px 27px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.8px;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease;border:1px solid var(--gold);cursor:pointer}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:17px 27px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.8px;transition:background .35s,color .35s,border-color .35s,transform .35s;border:1px solid var(--gold);cursor:pointer}
     .button.primary{background:var(--gold);color:var(--black)}
     .button.primary:hover{background:var(--ivory);border-color:var(--ivory);transform:translateY(-3px)}
     .button.secondary{color:var(--ivory);background:rgba(16,16,14,.16)}
     .button.secondary:hover{color:var(--gold);transform:translateY(-3px)}
     .hero-index{position:absolute;z-index:2;right:7%;bottom:65px;color:var(--gold);font-size:9px;letter-spacing:2.5px;writing-mode:vertical-rl}
     .scroll-cue{position:absolute;left:10%;bottom:38px;display:flex;align-items:center;gap:12px;color:rgba(242,238,229,.64);font-size:8px;letter-spacing:2.5px;text-transform:uppercase;z-index:2}
-    .scroll-cue::before{content:'';width:42px;height:1px;background:var(--gold);transform-origin:left;animation:cue-line 2s ease-in-out infinite}
+    .scroll-cue:before{content:'';width:42px;height:1px;background:var(--gold);transform-origin:left;animation:cue-line 2s ease-in-out infinite}
     @keyframes cue-line{0%,100%{transform:scaleX(.45);opacity:.45}50%{transform:scaleX(1);opacity:1}}
 
-    /* GENERAL SECTIONS */
+    /* Content sections */
     section:not(.hero){padding:115px 10%}
     .section-label{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:10px;line-height:1.8;margin-bottom:22px}
     .section-heading{font-size:clamp(36px,5vw,58px);line-height:1.15;max-width:750px}
     .section-heading em{color:var(--gold);font-weight:400}
     .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:end;background:var(--ivory);color:var(--black)}
-    .intro .section-label{color:#927344}
-    .intro .section-heading em{color:#927344}
+    .intro .section-label,.approach .section-label{color:#927344}
+    .intro .section-heading em,.approach .section-heading em{color:#927344}
     .intro-copy{color:#625e55;line-height:2;font-size:14px}
     .intro-copy p+p{margin-top:18px}
     .services{background:var(--dark)}
     .section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:55px}
     .section-note{max-width:330px;color:var(--muted);font-size:13px;line-height:1.9}
     .service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-    .service-card{padding:36px 30px;min-height:255px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s ease,transform .4s ease}
+    .service-card{padding:36px 30px;min-height:255px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s,transform .4s}
     .service-card:hover{background:rgba(198,166,107,.07);transform:translateY(-4px)}
     .service-number{color:var(--gold);font-size:10px;letter-spacing:2px}
     .service-card h3{font-size:25px;line-height:1.3;margin:28px 0 15px}
     .service-card p{color:var(--muted);line-height:1.8;font-size:12px}
     .industries{background:var(--black)}
     .industry-list{margin-top:45px;border-top:1px solid var(--line)}
-    .industry{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 5px;border-bottom:1px solid var(--line);transition:padding .3s ease}
+    .industry{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 5px;border-bottom:1px solid var(--line);transition:padding .3s}
     .industry:hover{padding-left:15px}
     .industry h3{font-size:clamp(20px,3vw,30px)}
     .industry span{color:var(--gold);font-size:19px}
     .approach{background:#eae4d8;color:var(--black)}
-    .approach .section-label{color:#927344}
-    .approach .section-heading em{color:#927344}
     .approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:55px}
     .approach-card{border-top:1px solid #b9ad99;padding-top:22px}
     .approach-card small{color:#927344;letter-spacing:2px;font-size:10px}
@@ -134,40 +134,74 @@
     footer{padding:55px 10% 25px;background:#0b0b0a;border-top:1px solid var(--line)}
     .footer-main{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:35px;padding-bottom:45px}
     .footer-main p{color:var(--muted);font-size:12px;line-height:1.9;max-width:320px;margin-top:18px}
-    .footer-email{display:inline-block;color:var(--gold);font-size:12px;margin-top:12px;transition:color .3s ease}
+    .footer-email{display:inline-block;color:var(--gold);font-size:12px;margin-top:12px;transition:color .3s}
     .footer-email:hover{color:var(--ivory)}
     .footer-links{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
-    .footer-links a{color:#c4bfb5;font-size:11px;transition:color .3s ease}
+    .footer-links a{color:#c4bfb5;font-size:11px;transition:color .3s}
     .footer-links a:hover{color:var(--gold)}
     .footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#77736a;font-size:9px;letter-spacing:1px}
 
-    /* REVEAL MOTION */
+    /* Scroll reveals */
     .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
     .reveal.visible{opacity:1;transform:translateY(0)}
     .service-card.reveal:nth-child(2),.approach-card.reveal:nth-child(2){transition-delay:.08s}
     .service-card.reveal:nth-child(3),.approach-card.reveal:nth-child(3){transition-delay:.16s}
-    .service-card.reveal:nth-child(4){transition-delay:.04s}
-    .service-card.reveal:nth-child(5){transition-delay:.12s}
-    .service-card.reveal:nth-child(6){transition-delay:.2s}
+    .service-card.reveal:nth-child(4){transition-delay:.04s}.service-card.reveal:nth-child(5){transition-delay:.12s}.service-card.reveal:nth-child(6){transition-delay:.2s}
 
-    /* RESPONSIVE */
-    @media(max-width:1000px){header{padding-left:6%;padding-right:6%}nav{gap:17px}nav a{font-size:9px}section:not(.hero){padding-left:7%;padding-right:7%}.service-card{padding:30px 22px}}
+    @media(max-width:1000px){
+      header{padding-left:6%;padding-right:6%}nav{gap:17px}nav a{font-size:9px}
+      section:not(.hero){padding-left:7%;padding-right:7%}.service-card{padding:30px 22px}
+    }
     @media(max-width:850px){
-      header{padding:20px 6%}.menu-toggle{display:block}
-      nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:25px 6%;background:rgba(16,16,14,.98);backdrop-filter:blur(15px);flex-direction:column;align-items:stretch;gap:24px;border-bottom:1px solid var(--line)}
-      nav.open{display:flex}nav a{font-size:12px}nav .nav-cta{text-align:center}
-      .hero{padding:145px 7% 115px}.hero-overlay{background:linear-gradient(90deg,rgba(10,10,9,.84),rgba(10,10,9,.52)),linear-gradient(0deg,var(--black),transparent 65%)}
-      section:not(.hero){padding:85px 7%}.intro{grid-template-columns:1fr;gap:30px}.service-grid{grid-template-columns:repeat(2,1fr)}.approach-grid{grid-template-columns:1fr;gap:32px}.section-top{display:block}.section-note{margin-top:22px}footer{padding-left:7%;padding-right:7%}
+      header{padding:20px 6%}
+      .menu-toggle{display:grid}
+      nav{
+        position:fixed;inset:0;z-index:155;width:100%;height:100vh;height:100dvh;
+        padding:110px 8% 45px;background:rgba(11,11,10,.99);
+        backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+        display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+        gap:0;overflow-y:auto;border:0;visibility:hidden;opacity:0;pointer-events:none;
+        transform:translateY(-10px);
+        transition:opacity .35s ease,transform .35s ease,visibility .35s ease;
+      }
+      nav.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
+      nav a{display:block;font-size:14px;letter-spacing:2px;padding:19px 0;border-bottom:1px solid var(--line)}
+      nav .nav-cta{text-align:center;margin-top:30px;padding:18px;border:1px solid var(--gold)}
+      .hero{padding:145px 7% 115px}
+      .hero-overlay{background:linear-gradient(90deg,rgba(10,10,9,.84),rgba(10,10,9,.52)),linear-gradient(0deg,var(--black),transparent 65%)}
+      section:not(.hero){padding:85px 7%}
+      .intro{grid-template-columns:1fr;gap:30px}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .approach-grid{grid-template-columns:1fr;gap:32px}
+      .section-top{display:block}.section-note{margin-top:22px}
+      footer{padding-left:7%;padding-right:7%}
     }
     @media(max-width:520px){
-      .brand{gap:9px}.brand-emblem{width:38px;height:38px}.brand-name{font-size:17px;letter-spacing:1.5px}.brand-subtitle{font-size:7px;letter-spacing:3px}
-      .hero{min-height:92svh;padding:135px 7% 115px}.hero-video{object-position:55% center}.hero::after{inset:12px}
-      .eyebrow{font-size:9px;letter-spacing:2.5px;margin-bottom:25px}h1{font-size:clamp(48px,13vw,62px);letter-spacing:-1.5px}
-      .hero-description{font-size:13px;margin:25px 0 30px}.actions{flex-direction:column}.button{width:100%;text-align:center}.hero-index{display:none}
-      .scroll-cue{left:7%;bottom:28px}section:not(.hero){padding:75px 7%}.section-heading{font-size:37px}.service-grid{grid-template-columns:1fr}
-      .service-card{min-height:auto;padding:30px 24px}.service-card h3{margin-top:20px}.industry{padding:21px 3px}.approach-grid{margin-top:40px}
-      .closing .section-heading{font-size:36px}footer{padding:45px 7% 22px}.footer-main{flex-direction:column}.footer-links{gap:18px}.footer-bottom{flex-direction:column;line-height:1.8}
+      .brand{gap:9px}.brand-emblem{width:38px;height:38px}
+      .brand-name{font-size:17px;letter-spacing:1.5px}.brand-subtitle{font-size:7px;letter-spacing:3px}
+      .hero{min-height:92svh;padding:135px 7% 115px}
+      .hero-video{object-position:55% center}
+      .hero:after{inset:12px}
+      .eyebrow{font-size:9px;letter-spacing:2.5px;margin-bottom:25px}
+      h1{font-size:clamp(48px,13vw,62px);letter-spacing:-1.5px}
+      .hero-description{font-size:13px;margin:25px 0 30px}
+      .actions{flex-direction:column}.button{width:100%;text-align:center}
+      .hero-index{display:none}
+      .scroll-cue{left:7%;bottom:28px}
+      section:not(.hero){padding:75px 7%}
+      .section-heading{font-size:37px}
+      .service-grid{grid-template-columns:1fr}
+      .service-card{min-height:auto;padding:30px 24px}
+      .service-card h3{margin-top:20px}
+      .industry{padding:21px 3px}
+      .approach-grid{margin-top:40px}
+      .closing .section-heading{font-size:36px}
+      footer{padding:45px 7% 22px}
+      .footer-main{flex-direction:column}
+      .footer-links{gap:18px}
+      .footer-bottom{flex-direction:column;line-height:1.8}
       .loader-emblem-wrap{width:78px;height:78px}
+      nav{padding-left:8%;padding-right:8%}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -176,7 +210,6 @@
   </style>
 </head>
 <body class="loading">
-  <!-- Brand preloader -->
   <div class="preloader" id="preloader" aria-label="Loading Poshera Empyrea" role="status">
     <div class="loader-inner">
       <div class="loader-emblem-wrap"><img src="poshera-emblem.png" alt="" class="loader-emblem"></div>
@@ -232,140 +265,4 @@
     <section class="services" id="services">
       <div class="section-top reveal">
         <div><div class="section-label">Our Capabilities</div><h2 class="section-heading">Ideas shaped into <em>experiences.</em></h2></div>
-        <p class="section-note">An integrated approach to event planning, creative coordination, production and execution across different formats.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card reveal"><div class="service-number">01 / CORPORATE</div><h3>Corporate & MICE</h3><p>Conferences, leadership summits, annual days, award ceremonies, dealer meets and corporate gatherings.</p></article>
-        <article class="service-card reveal"><div class="service-number">02 / BRAND</div><h3>Brand & Experiential</h3><p>Brand activations, product launches, promotional campaigns and audience engagement experiences.</p></article>
-        <article class="service-card reveal"><div class="service-number">03 / EXHIBITIONS</div><h3>Exhibitions & Special Events</h3><p>Trade shows, exhibitions, summits, public events and institutional programmes.</p></article>
-        <article class="service-card reveal"><div class="service-number">04 / SOCIAL</div><h3>Weddings & Celebrations</h3><p>Weddings, private gatherings and carefully planned social celebrations.</p></article>
-        <article class="service-card reveal"><div class="service-number">05 / PRODUCTION</div><h3>Event Production</h3><p>Production planning, staging, fabrication, technical coordination, logistics and on-ground execution.</p></article>
-        <article class="service-card reveal"><div class="service-number">06 / HOSPITALITY</div><h3>Event Logistics & Hospitality</h3><p>Guest management, registration, travel coordination, accommodation planning and event-day hospitality.</p></article>
-      </div>
-    </section>
-
-    <section class="industries" id="industries">
-      <div class="reveal"><div class="section-label">Who We Work With</div><h2 class="section-heading">Different industries.<br><em>One thoughtful approach.</em></h2></div>
-      <div class="industry-list reveal">
-        <div class="industry"><h3>Corporate & Enterprise</h3><span>↗</span></div>
-        <div class="industry"><h3>Brands & Marketing Teams</h3><span>↗</span></div>
-        <div class="industry"><h3>Government & Institutions</h3><span>↗</span></div>
-        <div class="industry"><h3>Education & Hospitality</h3><span>↗</span></div>
-        <div class="industry"><h3>Private & Social Celebrations</h3><span>↗</span></div>
-      </div>
-    </section>
-
-    <section class="approach" id="approach">
-      <div class="reveal"><div class="section-label">How We Work</div><h2 class="section-heading">Clarity in planning.<br><em>Intent in execution.</em></h2></div>
-      <div class="approach-grid">
-        <article class="approach-card reveal"><small>01 / UNDERSTAND</small><h3>Listen & Discover</h3><p>We begin by understanding your objectives, audience, expectations, practical requirements and the purpose behind the event.</p></article>
-        <article class="approach-card reveal"><small>02 / DESIGN</small><h3>Plan & Shape</h3><p>We develop the event direction, identify key requirements, establish timelines and build a coordinated plan around the project.</p></article>
-        <article class="approach-card reveal"><small>03 / DELIVER</small><h3>Coordinate & Execute</h3><p>We coordinate the people, processes and project requirements needed to bring the plan together, with attention to detail throughout delivery.</p></article>
-      </div>
-    </section>
-
-    <section class="closing" id="contact">
-      <div class="reveal">
-        <div class="section-label">Begin a Conversation</div>
-        <h2 class="section-heading">Have an idea worth <em>bringing to life?</em></h2>
-        <p>Tell us about your organisation, your event and what you want to achieve. Let's explore the right approach for your next project.</p>
-        <a href="enquiry.html" class="button primary">Discuss Your Project ↗</a>
-        <p class="contact-email-note">Prefer email? <a href="mailto:posheraempyrea@gmail.com">posheraempyrea@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-main">
-      <div>
-        <a href="#home" class="brand" aria-label="Poshera Empyrea home">
-          <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
-          <span class="brand-copy"><strong class="brand-name">POSHERA</strong><small class="brand-subtitle">E M P Y R E A</small></span>
-        </a>
-        <p>Experiences. Executed with intent.<br>Event Management · Experiential · Production</p>
-        <a href="mailto:posheraempyrea@gmail.com" class="footer-email">posheraempyrea@gmail.com</a>
-      </div>
-      <div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="#industries">Industries</a><a href="#approach">Our Approach</a><a href="enquiry.html">Project Enquiry</a></div>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENT.</span></div>
-  </footer>
-
-  <script>
-    (function(){
-      const body=document.body;
-      const preloader=document.getElementById('preloader');
-      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let loaderFinished=false;
-
-      function finishLoader(){
-        if(loaderFinished)return;
-        loaderFinished=true;
-        preloader.classList.add('is-done');
-        body.classList.remove('loading');
-        window.setTimeout(()=>{preloader.hidden=true;},950);
-      }
-
-      // Keep the brand introduction short; never hold the page for video download.
-      if(reducedMotion){
-        finishLoader();
-      }else{
-        window.setTimeout(finishLoader,2200);
-        window.addEventListener('load',()=>window.setTimeout(finishLoader,350),{once:true});
-      }
-
-      const header=document.getElementById('header');
-      const menuToggle=document.getElementById('menuToggle');
-      const navigation=document.getElementById('navigation');
-
-      function updateHeader(){
-        header.classList.toggle('scrolled',window.scrollY>40);
-      }
-      window.addEventListener('scroll',updateHeader,{passive:true});
-      updateHeader();
-
-      menuToggle.addEventListener('click',()=>{
-        const isOpen=navigation.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded',String(isOpen));
-        menuToggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
-        menuToggle.textContent=isOpen?'×':'☰';
-      });
-
-      document.querySelectorAll('#navigation a').forEach(link=>{
-        link.addEventListener('click',()=>{
-          navigation.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded','false');
-          menuToggle.setAttribute('aria-label','Open navigation');
-          menuToggle.textContent='☰';
-        });
-      });
-
-      const revealElements=document.querySelectorAll('.reveal');
-      if('IntersectionObserver' in window && !reducedMotion){
-        const observer=new IntersectionObserver(entries=>{
-          entries.forEach(entry=>{
-            if(entry.isIntersecting){
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-        revealElements.forEach(element=>observer.observe(element));
-      }else{
-        revealElements.forEach(element=>element.classList.add('visible'));
-      }
-
-      // If the local video cannot load, the poster image remains as the hero background.
-      const heroVideo=document.querySelector('.hero-video');
-      if(heroVideo){
-        heroVideo.addEventListener('error',()=>{heroVideo.style.display='none';});
-        const playAttempt=heroVideo.play();
-        if(playAttempt && typeof playAttempt.catch==='function'){
-          playAttempt.catch(()=>{heroVideo.style.display='none';});
-        }
-      }
-
-      document.getElementById('year').textContent=new Date().getFullYear();
-    })();
-  </script>
-</body>
-</html>
+        <p class="section-note">An integrated approach to event planning, creative coordination, production and execution across
