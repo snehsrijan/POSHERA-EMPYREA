@@ -1,1744 +1,237 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10100e">
-
   <title>Event Management & Experiential Services | Poshera Empyrea</title>
-
   <meta name="description" content="Explore Poshera Empyrea's event management services, including corporate events, MICE, brand experiences, exhibitions, event production, logistics and private celebrations.">
-
   <meta name="robots" content="index, follow">
-
+  <link rel="canonical" href="https://snehsrijan.github.io/POSHERA-EMPYREA/services.html">
   <meta property="og:title" content="Services | Poshera Empyrea">
   <meta property="og:description" content="Event management, experiential projects and coordinated event execution.">
   <meta property="og:type" content="website">
-
+  <meta property="og:url" content="https://snehsrijan.github.io/POSHERA-EMPYREA/services.html">
+  <meta property="og:image" content="https://snehsrijan.github.io/POSHERA-EMPYREA/poshera-emblem.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="icon" href="poshera-emblem.png" type="image/png">
-
   <style>
-    :root {
-      --black: #10100e;
-      --dark: #171714;
-      --gold: #c6a66b;
-      --ivory: #f2eee5;
-      --muted: #a6a197;
-      --line: rgba(198,166,107,.23);
-      --serif: 'Playfair Display', Georgia, serif;
-      --sans: 'DM Sans', Arial, sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--ivory);
-      font-family: var(--sans);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    ::selection {
-      background: var(--gold);
-      color: var(--black);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 5px;
-    }
-
-    .topline {
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--gold),
-        transparent
-      );
-      position: relative;
-      z-index: 110;
-    }
-
-    /* HEADER */
-
-    header {
-      position: fixed;
-      z-index: 100;
-      top: 3px;
-      left: 0;
-      width: 100%;
-      padding: 24px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: .35s ease;
-    }
-
-    header.scrolled {
-      background: rgba(16,16,14,.95);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding-top: 15px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand-emblem {
-      width: 46px;
-      height: 46px;
-      object-fit: cover;
-      display: block;
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-
-    .brand-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .brand-name {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      line-height: 1;
-      color: var(--ivory);
-    }
-
-    .brand-subtitle {
-      font-size: 8px;
-      font-weight: 500;
-      letter-spacing: 4px;
-      line-height: 1;
-      color: var(--gold);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    nav a {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #ded9ce;
-      transition: color .3s ease;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--gold);
-    }
-
-    nav .nav-cta {
-      border: 1px solid var(--gold);
-      padding: 12px 17px;
-      color: var(--gold);
-    }
-
-    nav .nav-cta:hover {
-      background: var(--gold);
-      color: var(--black);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      color: var(--ivory);
-      border: 0;
-      font-size: 27px;
-      cursor: pointer;
-      padding: 5px;
-      line-height: 1;
-    }
-
-    /* HERO */
-
-    .services-hero {
-      min-height: 78svh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 165px 10% 100px;
-      overflow: hidden;
-      isolation: isolate;
-
-      background:
-        linear-gradient(
-          90deg,
-          rgba(12,12,11,.97) 0%,
-          rgba(12,12,11,.83) 55%,
-          rgba(12,12,11,.43) 100%
-        ),
-        url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=2000&q=85')
-        center/cover;
-    }
-
-    .services-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(
-        ellipse at 75% 45%,
-        rgba(198,166,107,.14),
-        transparent 50%
-      );
-    }
-
-    .services-hero::after {
-      content: '';
-      position: absolute;
-      inset: 24px;
-      border: 1px solid rgba(198,166,107,.17);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 850px;
-      position: relative;
-      z-index: 2;
-      animation: rise 1s ease both;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 4px;
-      line-height: 1.8;
-      text-transform: uppercase;
-      margin-bottom: 30px;
-    }
-
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-    }
-
-    h1 {
-      font-size: clamp(52px, 7vw, 88px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      max-width: 850px;
-    }
-
-    h1 em,
-    .heading em {
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .hero-description {
-      max-width: 570px;
-      color: #d0cbc1;
-      font-size: 14px;
-      line-height: 1.9;
-      margin-top: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 35px;
-    }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px 23px;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.7px;
-      border: 1px solid var(--gold);
-      transition: .35s ease;
-    }
-
-    .button.primary {
-      background: var(--gold);
-      color: var(--black);
-    }
-
-    .button.primary:hover {
-      background: transparent;
-      color: var(--ivory);
-      transform: translateY(-3px);
-    }
-
-    .button.secondary {
-      color: var(--ivory);
-      border-color: rgba(242,238,229,.45);
-    }
-
-    .button.secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* INTRO */
-
-    section {
-      padding: 105px 10%;
-    }
-
-    .section-label {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
-
-    .heading {
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.16;
-      max-width: 780px;
-    }
-
-    .services-intro {
-      background: var(--ivory);
-      color: var(--black);
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 75px;
-      align-items: start;
-    }
-
-    .services-intro .section-label {
-      color: #927344;
-    }
-
-    .services-intro .heading em {
-      color: #927344;
-    }
-
-    .intro-copy {
-      color: #625e55;
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .intro-copy p + p {
-      margin-top: 18px;
-    }
-
-    /* SERVICE DIRECTORY */
-
-    .service-directory {
-      background: var(--dark);
-    }
-
-    .directory-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 35px;
-      margin-bottom: 55px;
-    }
-
-    .directory-header p {
-      max-width: 350px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .service-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .service-item {
-      display: grid;
-      grid-template-columns: 75px 1fr 1fr;
-      gap: 35px;
-      padding: 45px 5px;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-      transition: background .3s ease;
-    }
-
-    .service-item:hover {
-      background: rgba(198,166,107,.035);
-    }
-
-    .service-number {
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 2px;
-      padding-top: 8px;
-    }
-
-    .service-title h3 {
-      font-size: clamp(26px, 3vw, 36px);
-      line-height: 1.2;
-      margin-bottom: 15px;
-    }
-
-    .service-title p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      max-width: 350px;
-    }
-
-    .service-details {
-      padding-top: 3px;
-    }
-
-    .service-details h4 {
-      color: var(--gold);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 17px;
-    }
-
-    .service-details ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px 18px;
-    }
-
-    .service-details li {
-      color: #c5c0b5;
-      font-size: 12px;
-      line-height: 1.6;
-      position: relative;
-      padding-left: 15px;
-    }
-
-    .service-details li::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      background: var(--gold);
-      position: absolute;
-      left: 0;
-      top: 7px;
-      transform: rotate(45deg);
-    }
-
-    /* PROJECT SUPPORT */
-
-    .support-section {
-      background: var(--black);
-    }
-
-    .support-intro {
-      max-width: 720px;
-      margin-bottom: 55px;
-    }
-
-    .support-intro p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.9;
-      margin-top: 23px;
-    }
-
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }
-
-    .support-card {
-      padding: 32px 27px;
-      min-height: 215px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      transition: background .3s ease;
-    }
-
-    .support-card:hover {
-      background: rgba(198,166,107,.06);
-    }
-
-    .support-card span {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    .support-card h3 {
-      font-size: 24px;
-      margin: 23px 0 12px;
-    }
-
-    .support-card p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    /* CLIENTS AND SECTORS */
-
-    .sectors {
-      background: #eae4d8;
-      color: var(--black);
-    }
-
-    .sectors .section-label {
-      color: #927344;
-    }
-
-    .sectors .heading em {
-      color: #927344;
-    }
-
-    .sectors-intro {
-      max-width: 700px;
-      color: #69645b;
-      font-size: 14px;
-      line-height: 1.9;
-      margin-top: 22px;
-    }
-
-    .sector-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      margin-top: 50px;
-      border-top: 1px solid rgba(16,16,14,.2);
-    }
-
-    .sector {
-      padding: 26px 20px 26px 0;
-      border-bottom: 1px solid rgba(16,16,14,.2);
-    }
-
-    .sector h3 {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .sector p {
-      color: #69645b;
-      font-size: 12px;
-      line-height: 1.8;
-      max-width: 290px;
-    }
-
-    /* ENGAGEMENT */
-
-    .engagement {
-      background: var(--dark);
-    }
-
-    .engagement-intro {
-      max-width: 720px;
-    }
-
-    .engagement-intro p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.9;
-      margin-top: 22px;
-    }
-
-    .engagement-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 55px;
-      border-top: 1px solid var(--line);
-    }
-
-    .engagement-step {
-      padding: 28px 20px 0 0;
-    }
-
-    .engagement-step span {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    .engagement-step h3 {
-      font-size: 23px;
-      margin: 20px 0 12px;
-    }
-
-    .engagement-step p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    /* CTA */
-
-    .closing {
-      background:
-        linear-gradient(
-          rgba(10,10,9,.87),
-          rgba(10,10,9,.93)
-        ),
-        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85')
-        center/cover;
-      text-align: center;
-    }
-
-    .closing .section-label {
-      margin-bottom: 24px;
-    }
-
-    .closing .heading {
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    .closing-copy {
-      max-width: 590px;
-      color: #c2bdb2;
-      font-size: 14px;
-      line-height: 1.9;
-      margin: 25px auto 35px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 55px 10% 25px;
-      background: #0b0b0a;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 35px;
-      padding-bottom: 45px;
-    }
-
-    .footer-main p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-      max-width: 320px;
-      margin-top: 18px;
-    }
-
-    .footer-email {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .footer-links a {
-      color: #c4bfb5;
-      font-size: 11px;
-      transition: color .3s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid var(--line);
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      color: #77736a;
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-
-    /* ANIMATION */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: opacity .8s ease,
-                  transform .8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(35px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* TABLET */
-
-    @media (max-width: 1000px) {
-      header {
-        padding-left: 6%;
-        padding-right: 6%;
-      }
-
-      nav {
-        gap: 17px;
-      }
-
-      nav a {
-        font-size: 9px;
-      }
-
-      section {
-        padding-left: 7%;
-        padding-right: 7%;
-      }
-
-      .service-item {
-        grid-template-columns: 55px 1fr 1fr;
-        gap: 22px;
-      }
-
-      .service-details ul {
-        grid-template-columns: 1fr;
-      }
-
-      footer {
-        padding-left: 7%;
-        padding-right: 7%;
-      }
-    }
-
-    @media (max-width: 850px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 25px 6%;
-        background: rgba(16,16,14,.98);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 24px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      nav .nav-cta {
-        text-align: center;
-      }
-
-      .services-hero {
-        padding: 145px 7% 95px;
-      }
-
-      section {
-        padding: 85px 7%;
-      }
-
-      .services-intro {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .directory-header {
-        display: block;
-      }
-
-      .directory-header p {
-        margin-top: 22px;
-      }
-
-      .service-item {
-        grid-template-columns: 48px 1fr;
-        gap: 18px;
-      }
-
-      .service-details {
-        grid-column: 2;
-      }
-
-      .service-details ul {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .support-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .engagement-steps {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 35px;
-      }
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 520px) {
-      .brand {
-        gap: 9px;
-      }
-
-      .brand-emblem {
-        width: 38px;
-        height: 38px;
-      }
-
-      .brand-name {
-        font-size: 17px;
-        letter-spacing: 1.5px;
-      }
-
-      .brand-subtitle {
-        font-size: 7px;
-        letter-spacing: 3px;
-      }
-
-      .services-hero {
-        min-height: 78svh;
-        padding: 135px 7% 85px;
-        background-position: 60% center;
-      }
-
-      .services-hero::after {
-        inset: 12px;
-      }
-
-      .eyebrow {
-        font-size: 9px;
-        letter-spacing: 2.5px;
-      }
-
-      h1 {
-        font-size: clamp(47px, 12vw, 60px);
-      }
-
-      .hero-description {
-        font-size: 13px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      section {
-        padding: 75px 7%;
-      }
-
-      .heading {
-        font-size: 37px;
-      }
-
-      .service-item {
-        grid-template-columns: 35px 1fr;
-        gap: 13px;
-        padding: 32px 2px;
-      }
-
-      .service-title h3 {
-        font-size: 27px;
-      }
-
-      .service-details ul {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .support-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .support-card {
-        min-height: auto;
-      }
-
-      .sector-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sector {
-        padding: 23px 0;
-      }
-
-      .engagement-steps {
-        grid-template-columns: 1fr;
-        row-gap: 28px;
-      }
-
-      .engagement-step {
-        padding-right: 0;
-      }
-
-      .closing .heading {
-        font-size: 36px;
-      }
-
-      .closing .button {
-        width: 100%;
-      }
-
-      footer {
-        padding: 45px 7% 22px;
-      }
-
-      .footer-main {
-        flex-direction: column;
-      }
-
-      .footer-links {
-        gap: 18px;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        line-height: 1.8;
-      }
-    }
-
-    /* REDUCED MOTION */
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
+    :root{--black:#10100e;--dark:#171714;--gold:#c6a66b;--ivory:#f2eee5;--muted:#a6a197;--line:rgba(198,166,107,.23);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{background:var(--black);color:var(--ivory);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body.loading{overflow:hidden}
+    a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--gold);color:var(--black)}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;z-index:110}
+    #preloader{position:fixed;inset:0;z-index:9999;background:var(--black);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
+    #preloader.done{opacity:0;visibility:hidden}
+    .loader-inner{text-align:center}
+    .loader-inner img{width:66px;height:66px;object-fit:contain;margin-bottom:20px;animation:softPulse 1.8s ease-in-out infinite}
+    .loader-name{font:500 19px var(--serif);letter-spacing:4px}
+    .loader-sub{display:block;color:var(--gold);font-size:8px;letter-spacing:5px;margin-top:8px}
+    .loader-line{width:150px;height:1px;background:#39352d;margin:25px auto 0;overflow:hidden}
+    .loader-line:after{content:"";display:block;width:45%;height:100%;background:var(--gold);animation:loadLine 1.2s ease-in-out infinite}
+    header{position:fixed;z-index:100;top:3px;left:0;width:100%;padding:24px 7%;display:flex;align-items:center;justify-content:space-between;transition:.35s ease}
+    header.scrolled{background:rgba(16,16,14,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand-emblem{width:46px;height:46px;object-fit:contain;display:block;border-radius:5px;flex-shrink:0}
+    .brand-copy{display:flex;flex-direction:column;justify-content:center;gap:4px}
+    .brand-name{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:2px;line-height:1;color:var(--ivory)}
+    .brand-subtitle{font-size:8px;font-weight:500;letter-spacing:4px;line-height:1;color:var(--gold)}
+    nav{display:flex;align-items:center;gap:28px}
+    nav a{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#ded9ce;transition:color .3s ease}
+    nav a:hover,nav a.active{color:var(--gold)}
+    nav .nav-cta{border:1px solid var(--gold);padding:12px 17px;color:var(--gold)}
+    nav .nav-cta:hover{background:var(--gold);color:var(--black)}
+    .menu-toggle{display:none;background:none;color:var(--ivory);border:0;font-size:27px;cursor:pointer;padding:5px;line-height:1}
+    .services-hero{min-height:82svh;position:relative;display:flex;align-items:center;padding:165px 10% 100px;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,rgba(12,12,11,.97) 0%,rgba(12,12,11,.83) 55%,rgba(12,12,11,.43) 100%),url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .services-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 45%,rgba(198,166,107,.14),transparent 50%);animation:heroDrift 16s ease-in-out infinite alternate}
+    .services-hero:after{content:"";position:absolute;inset:24px;border:1px solid rgba(198,166,107,.17);pointer-events:none}
+    .hero-content{max-width:850px;position:relative;z-index:2;animation:rise 1s .15s ease both}
+    .eyebrow,.section-label{color:var(--gold);font-size:10px;letter-spacing:4px;line-height:1.8;text-transform:uppercase;margin-bottom:25px}
+    h1,h2,h3{font-family:var(--serif);font-weight:400}
+    h1{font-size:clamp(52px,7vw,88px);line-height:1.08;letter-spacing:-2px;max-width:850px}
+    h1 em,.heading em{color:var(--gold);font-weight:400}
+    .hero-description{max-width:570px;color:#d0cbc1;font-size:14px;line-height:1.9;margin-top:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:15px;margin-top:35px}
+    .button{display:inline-flex;justify-content:center;align-items:center;padding:16px 23px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.7px;border:1px solid var(--gold);transition:.35s ease}
+    .button.primary{background:var(--gold);color:var(--black)}
+    .button.primary:hover{background:transparent;color:var(--ivory);transform:translateY(-3px)}
+    .button.secondary{color:var(--ivory);border-color:rgba(242,238,229,.45)}
+    .button.secondary:hover{border-color:var(--gold);color:var(--gold)}
+    section{padding:105px 10%}
+    .heading{font-size:clamp(36px,5vw,58px);line-height:1.16;max-width:780px}
+    .services-intro{background:var(--ivory);color:var(--black);display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:start}
+    .services-intro .section-label,.sectors .section-label{color:#927344}
+    .services-intro .heading em,.sectors .heading em{color:#927344}
+    .intro-copy{color:#625e55;font-size:14px;line-height:2}
+    .intro-copy p+p{margin-top:18px}
+    .service-directory{background:var(--dark)}
+    .directory-header{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:55px}
+    .directory-header p{max-width:350px;color:var(--muted);font-size:13px;line-height:1.9}
+    .service-list{border-top:1px solid var(--line)}
+    .service-item{display:grid;grid-template-columns:75px 1fr 1fr;gap:35px;padding:45px 5px;border-bottom:1px solid var(--line);align-items:start;transition:background .3s ease}
+    .service-item:hover{background:rgba(198,166,107,.035)}
+    .service-number{color:var(--gold);font-size:11px;letter-spacing:2px;padding-top:8px}
+    .service-title h3{font-size:clamp(26px,3vw,36px);line-height:1.2;margin-bottom:15px}
+    .service-title p{color:var(--muted);font-size:13px;line-height:1.9;max-width:350px}
+    .service-details{padding-top:3px}
+    .service-details h4{color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:17px}
+    .service-details ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+    .service-details li{color:#c5c0b5;font-size:12px;line-height:1.6;position:relative;padding-left:15px}
+    .service-details li:before{content:"";width:5px;height:5px;background:var(--gold);position:absolute;left:0;top:7px;transform:rotate(45deg)}
+    .support-section{background:var(--black)}
+    .support-intro{max-width:720px;margin-bottom:55px}
+    .support-intro p,.engagement-intro p{color:var(--muted);font-size:14px;line-height:1.9;margin-top:23px}
+    .support-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .support-card{padding:32px 27px;min-height:215px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s ease}
+    .support-card:hover{background:rgba(198,166,107,.06)}
+    .support-card span,.engagement-step span{color:var(--gold);font-size:10px;letter-spacing:2px}
+    .support-card h3{font-size:24px;margin:23px 0 12px}
+    .support-card p,.engagement-step p{color:var(--muted);font-size:12px;line-height:1.9}
+    .sectors{background:#eae4d8;color:var(--black)}
+    .sectors-intro{max-width:700px;color:#69645b;font-size:14px;line-height:1.9;margin-top:22px}
+    .sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:1px solid rgba(16,16,14,.2)}
+    .sector{padding:26px 20px 26px 0;border-bottom:1px solid rgba(16,16,14,.2)}
+    .sector h3{font-size:22px;margin-bottom:10px}
+    .sector p{color:#69645b;font-size:12px;line-height:1.8;max-width:290px}
+    .engagement{background:var(--dark)}
+    .engagement-intro{max-width:720px}
+    .engagement-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:55px;border-top:1px solid var(--line)}
+    .engagement-step{padding:28px 20px 0 0}
+    .engagement-step h3{font-size:23px;margin:20px 0 12px}
+    .closing{background:linear-gradient(rgba(10,10,9,.87),rgba(10,10,9,.93)),url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85') center/cover;text-align:center}
+    .closing .section-label{margin-bottom:24px}
+    .closing .heading{max-width:850px;margin:0 auto}
+    .closing-copy{max-width:590px;color:#c2bdb2;font-size:14px;line-height:1.9;margin:25px auto 35px}
+    footer{padding:55px 10% 25px;background:#0b0b0a;border-top:1px solid var(--line)}
+    .footer-main{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:35px;padding-bottom:45px}
+    .footer-main p{color:var(--muted);font-size:12px;line-height:1.9;max-width:320px;margin-top:18px}
+    .footer-email{display:inline-block;color:var(--gold);font-size:12px;margin-top:12px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+    .footer-links a{color:#c4bfb5;font-size:11px;transition:color .3s ease}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#77736a;font-size:9px;letter-spacing:1px}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes loadLine{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+    @keyframes softPulse{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.03)}}
+    @keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
+    @media(max-width:1000px){header{padding-left:6%;padding-right:6%}nav{gap:17px}nav a{font-size:9px}section{padding-left:7%;padding-right:7%}.service-item{grid-template-columns:55px 1fr 1fr;gap:22px}.service-details ul{grid-template-columns:1fr}footer{padding-left:7%;padding-right:7%}}
+    @media(max-width:850px){.menu-toggle{display:block}nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:25px 6%;background:rgba(16,16,14,.98);flex-direction:column;align-items:stretch;gap:24px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{font-size:12px}nav .nav-cta{text-align:center}.services-hero{padding:145px 7% 95px}section{padding:85px 7%}.services-intro{grid-template-columns:1fr;gap:35px}.directory-header{display:block}.directory-header p{margin-top:22px}.service-item{grid-template-columns:48px 1fr;gap:18px}.service-details{grid-column:2}.service-details ul{grid-template-columns:1fr 1fr}.support-grid{grid-template-columns:repeat(2,1fr)}.engagement-steps{grid-template-columns:repeat(2,1fr);row-gap:35px}}
+    @media(max-width:520px){.brand{gap:9px}.brand-emblem{width:38px;height:38px}.brand-name{font-size:17px;letter-spacing:1.5px}.brand-subtitle{font-size:7px;letter-spacing:3px}.services-hero{min-height:78svh;padding:135px 7% 85px;background-position:60% center}.services-hero:after{inset:12px}.eyebrow,.section-label{font-size:9px;letter-spacing:2.5px}h1{font-size:clamp(47px,12vw,60px)}.hero-description{font-size:13px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .button{width:100%}section{padding:75px 7%}.heading{font-size:37px}.service-item{grid-template-columns:35px 1fr;gap:13px;padding:32px 2px}.service-title h3{font-size:27px}.service-details ul{grid-template-columns:1fr;gap:12px}.support-grid{grid-template-columns:1fr}.support-card{min-height:auto}.sector-grid{grid-template-columns:1fr}.sector{padding:23px 0}.engagement-steps{grid-template-columns:1fr;row-gap:28px}.engagement-step{padding-right:0}.closing .heading{font-size:36px}.closing .button{width:100%}footer{padding:45px 7% 22px}.footer-main{flex-direction:column}.footer-links{gap:18px}.footer-bottom{flex-direction:column;line-height:1.8}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
-
-<body>
-
+<body class="loading">
+  <div id="preloader" aria-label="Loading Poshera Empyrea">
+    <div class="loader-inner">
+      <img src="poshera-emblem.png" alt="">
+      <div class="loader-name">POSHERA</div>
+      <span class="loader-sub">E M P Y R E A</span>
+      <div class="loader-line"></div>
+    </div>
+  </div>
   <div class="topline"></div>
-
-  <!-- HEADER -->
   <header id="header">
-
     <a href="index.html" class="brand" aria-label="Poshera Empyrea home">
-
-      <img
-        src="poshera-emblem.png"
-        alt="Poshera Empyrea emblem"
-        class="brand-emblem"
-      >
-
-      <span class="brand-copy">
-        <strong class="brand-name">POSHERA</strong>
-        <small class="brand-subtitle">E M P Y R E A</small>
-      </span>
-
+      <img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem">
+      <span class="brand-copy"><strong class="brand-name">POSHERA</strong><small class="brand-subtitle">E M P Y R E A</small></span>
     </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="Open navigation"
-      aria-controls="navigation"
-      aria-expanded="false"
-      type="button"
-    >☰</button>
-
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false" type="button">☰</button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html" class="active" aria-current="page">Services</a>
-      <a href="index.html#industries">Industries</a>
-      <a href="index.html#approach">Our Approach</a>
-      <a href="index.html#contact" class="nav-cta">Start a Conversation</a>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" class="active" aria-current="page">Services</a>
+      <a href="index.html#industries">Industries</a><a href="index.html#approach">Our Approach</a><a href="enquiry.html" class="nav-cta">Start a Conversation</a>
     </nav>
-
   </header>
-
   <main>
-
-    <!-- HERO -->
     <section class="services-hero">
-
       <div class="hero-content">
-
-        <div class="eyebrow">
-          What We Bring Together
-        </div>
-
-        <h1>
-          More than<br>
-          an event.<br>
-          <em>A considered</em><br>
-          experience.
-        </h1>
-
-        <p class="hero-description">
-          From corporate gatherings and brand experiences to
-          exhibitions, production and private celebrations,
-          we approach every brief through the lens of purpose,
-          planning and coordinated execution.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#service-directory" class="button primary">
-            Explore Our Services
-          </a>
-
-          <a href="#contact" class="button secondary">
-            Discuss a Project
-          </a>
-        </div>
-
+        <div class="eyebrow">What We Bring Together</div>
+        <h1>More than<br>an event.<br><em>A considered</em><br>experience.</h1>
+        <p class="hero-description">From corporate gatherings and brand experiences to exhibitions, production and private celebrations, we approach every brief through the lens of purpose, planning and coordinated execution.</p>
+        <div class="hero-actions"><a href="#service-directory" class="button primary">Explore Our Services</a><a href="enquiry.html" class="button secondary">Discuss a Project</a></div>
       </div>
-
     </section>
-
-    <!-- INTRO -->
     <section class="services-intro">
-
-      <div class="reveal">
-
-        <div class="section-label">
-          Our Scope of Work
-        </div>
-
-        <h2 class="heading">
-          One brief.<br>
-          Multiple moving parts.<br>
-          <em>One coordinated direction.</em>
-        </h2>
-
-      </div>
-
+      <div class="reveal"><div class="section-label">Our Scope of Work</div><h2 class="heading">One brief.<br>Multiple moving parts.<br><em>One coordinated direction.</em></h2></div>
       <div class="intro-copy reveal">
-
-        <p>
-          Events bring together many disciplines: creative thinking,
-          planning, production, logistics, people and communication.
-          Managing these elements in isolation can make delivery
-          unnecessarily complicated.
-        </p>
-
-        <p>
-          Poshera Empyrea works across these connected requirements,
-          helping clients define the scope of a project and coordinate
-          the appropriate resources, specialists and execution partners.
-        </p>
-
-        <p>
-          The services below can be considered individually or brought
-          together into a wider project scope, depending on the brief.
-        </p>
-
+        <p>Events bring together many disciplines: creative thinking, planning, production, logistics, people and communication. Managing these elements in isolation can make delivery unnecessarily complicated.</p>
+        <p>Poshera Empyrea works across these connected requirements, helping clients define the scope of a project and coordinate the appropriate resources, specialists and execution partners.</p>
+        <p>The services below can be considered individually or brought together into a wider project scope, depending on the brief.</p>
       </div>
-
     </section>
-
-    <!-- SERVICE DIRECTORY -->
     <section class="service-directory" id="service-directory">
-
-      <div class="directory-header reveal">
-
-        <div>
-          <div class="section-label">
-            Service Portfolio
-          </div>
-
-          <h2 class="heading">
-            Six ways to bring<br>
-            <em>an idea to life.</em>
-          </h2>
-        </div>
-
-        <p>
-          Every engagement is shaped around its objectives,
-          scale, audience, budget and delivery requirements.
-          The scope is defined with the client before work begins.
-        </p>
-
-      </div>
-
+      <div class="directory-header reveal"><div><div class="section-label">Service Portfolio</div><h2 class="heading">Six ways to bring<br><em>an idea to life.</em></h2></div><p>Every engagement is shaped around its objectives, scale, audience, budget and delivery requirements. The scope is defined with the client before work begins.</p></div>
       <div class="service-list">
-
-        <!-- SERVICE 01 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">01</div>
-
-          <div class="service-title">
-            <h3>Corporate & MICE</h3>
-
-            <p>
-              Professional gatherings designed around organisational
-              objectives, stakeholder engagement and a well-coordinated
-              delegate experience.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Conferences and conventions</li>
-              <li>Corporate annual days</li>
-              <li>Leadership and management meets</li>
-              <li>Dealer and distributor meets</li>
-              <li>Awards and recognition ceremonies</li>
-              <li>Product and business launches</li>
-              <li>Corporate celebrations</li>
-              <li>Meetings, incentives and MICE programmes</li>
-            </ul>
-
-          </div>
-
-        </article>
-
-        <!-- SERVICE 02 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">02</div>
-
-          <div class="service-title">
-            <h3>Brand & Experiential</h3>
-
-            <p>
-              Brand-led experiences that create opportunities
-              for interaction, visibility, audience engagement
-              and meaningful communication.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Brand activations</li>
-              <li>Experiential campaigns</li>
-              <li>Product launches</li>
-              <li>Promotional events</li>
-              <li>Consumer and audience engagement</li>
-              <li>On-ground brand experiences</li>
-              <li>Campaign event coordination</li>
-              <li>Brand environments and installations</li>
-            </ul>
-
-          </div>
-
-        </article>
-
-        <!-- SERVICE 03 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">03</div>
-
-          <div class="service-title">
-            <h3>Exhibitions & Special Events</h3>
-
-            <p>
-              Structured planning and coordination for public,
-              institutional and industry-facing gatherings
-              that require multiple participants and workstreams.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Trade shows and exhibitions</li>
-              <li>Industry summits</li>
-              <li>Public events and festivals</li>
-              <li>Institutional programmes</li>
-              <li>Education and campus events</li>
-              <li>Government and civic programmes</li>
-              <li>Community-facing events</li>
-              <li>Special-format gatherings</li>
-            </ul>
-
-          </div>
-
-        </article>
-
-        <!-- SERVICE 04 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">04</div>
-
-          <div class="service-title">
-            <h3>Weddings & Social Celebrations</h3>
-
-            <p>
-              Personal celebrations approached with attention
-              to the occasion, guest experience, planning details
-              and the character of the gathering.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Wedding planning coordination</li>
-              <li>Destination celebrations</li>
-              <li>Engagements and pre-wedding events</li>
-              <li>Private celebrations</li>
-              <li>Milestone occasions</li>
-              <li>Social gatherings</li>
-              <li>Guest experience planning</li>
-              <li>Event-day coordination</li>
-            </ul>
-
-          </div>
-
-        </article>
-
-        <!-- SERVICE 05 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">05</div>
-
-          <div class="service-title">
-            <h3>Event Production & Execution</h3>
-
-            <p>
-              Translating an approved event direction into
-              a practical production plan, with coordination
-              across technical, creative and on-ground requirements.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Production planning and coordination</li>
-              <li>Stage and set requirements</li>
-              <li>Fabrication and installation coordination</li>
-              <li>Audio-visual and technical requirements</li>
-              <li>Lighting and staging coordination</li>
-              <li>Vendor and crew coordination</li>
-              <li>Event-site logistics</li>
-              <li>On-ground execution support</li>
-            </ul>
-
-          </div>
-
-        </article>
-
-        <!-- SERVICE 06 -->
-        <article class="service-item reveal">
-
-          <div class="service-number">06</div>
-
-          <div class="service-title">
-            <h3>Event Logistics & Hospitality</h3>
-
-            <p>
-              The practical arrangements that help participants,
-              guests, delegates and event teams move through
-              an event with clarity and coordination.
-            </p>
-          </div>
-
-          <div class="service-details">
-
-            <h4>Possible Project Scope</h4>
-
-            <ul>
-              <li>Guest and delegate management</li>
-              <li>Registration and RSVP coordination</li>
-              <li>Travel coordination</li>
-              <li>Accommodation planning</li>
-              <li>Hospitality arrangements</li>
-              <li>Guest movement and scheduling</li>
-              <li>Event-day helpdesk coordination</li>
-              <li>Logistics planning and follow-up</li>
-            </ul>
-
-          </div>
-
-        </article>
-
+        <article class="service-item reveal"><div class="service-number">01</div><div class="service-title"><h3>Corporate & MICE</h3><p>Professional gatherings designed around organisational objectives, stakeholder engagement and a well-coordinated delegate experience.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Conferences and conventions</li><li>Corporate annual days</li><li>Leadership and management meets</li><li>Dealer and distributor meets</li><li>Awards and recognition ceremonies</li><li>Product and business launches</li><li>Corporate celebrations</li><li>Meetings, incentives and MICE programmes</li></ul></div></article>
+        <article class="service-item reveal"><div class="service-number">02</div><div class="service-title"><h3>Brand & Experiential</h3><p>Brand-led experiences that create opportunities for interaction, visibility, audience engagement and meaningful communication.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Brand activations</li><li>Experiential campaigns</li><li>Product launches</li><li>Promotional events</li><li>Consumer and audience engagement</li><li>On-ground brand experiences</li><li>Campaign event coordination</li><li>Brand environments and installations</li></ul></div></article>
+        <article class="service-item reveal"><div class="service-number">03</div><div class="service-title"><h3>Exhibitions & Special Events</h3><p>Structured planning and coordination for public, institutional and industry-facing gatherings that require multiple participants and workstreams.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Trade shows and exhibitions</li><li>Industry summits</li><li>Public events and festivals</li><li>Institutional programmes</li><li>Education and campus events</li><li>Government and civic programmes</li><li>Community-facing events</li><li>Special-format gatherings</li></ul></div></article>
+        <article class="service-item reveal"><div class="service-number">04</div><div class="service-title"><h3>Weddings & Social Celebrations</h3><p>Personal celebrations approached with attention to the occasion, guest experience, planning details and the character of the gathering.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Wedding planning coordination</li><li>Destination celebrations</li><li>Engagements and pre-wedding events</li><li>Private celebrations</li><li>Milestone occasions</li><li>Social gatherings</li><li>Guest experience planning</li><li>Event-day coordination</li></ul></div></article>
+        <article class="service-item reveal"><div class="service-number">05</div><div class="service-title"><h3>Event Production & Execution</h3><p>Translating an approved event direction into a practical production plan, with coordination across technical, creative and on-ground requirements.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Production planning and coordination</li><li>Stage and set requirements</li><li>Fabrication and installation coordination</li><li>Audio-visual and technical requirements</li><li>Lighting and staging coordination</li><li>Vendor and crew coordination</li><li>Event-site logistics</li><li>On-ground execution support</li></ul></div></article>
+        <article class="service-item reveal"><div class="service-number">06</div><div class="service-title"><h3>Event Logistics & Hospitality</h3><p>The practical arrangements that help participants, guests, delegates and event teams move through an event with clarity and coordination.</p></div><div class="service-details"><h4>Possible Project Scope</h4><ul><li>Guest and delegate management</li><li>Registration and RSVP coordination</li><li>Travel coordination</li><li>Accommodation planning</li><li>Hospitality arrangements</li><li>Guest movement and scheduling</li><li>Event-day helpdesk coordination</li><li>Logistics planning and follow-up</li></ul></div></article>
       </div>
-
     </section>
-
-    <!-- SUPPORT CAPABILITIES -->
     <section class="support-section">
-
-      <div class="support-intro reveal">
-
-        <div class="section-label">
-          Connected Project Capabilities
-        </div>
-
-        <h2 class="heading">
-          The details behind<br>
-          <em>the larger experience.</em>
-        </h2>
-
-        <p>
-          A project may require more than a venue and an event schedule.
-          Depending on the brief, we can coordinate additional
-          requirements through suitable specialists and project partners.
-        </p>
-
-      </div>
-
+      <div class="support-intro reveal"><div class="section-label">Connected Project Capabilities</div><h2 class="heading">The details behind<br><em>the larger experience.</em></h2><p>A project may require more than a venue and an event schedule. Depending on the brief, we can coordinate additional requirements through suitable specialists and project partners.</p></div>
       <div class="support-grid">
-
-        <article class="support-card reveal">
-          <span>01 / CREATIVE</span>
-          <h3>Creative Direction</h3>
-          <p>
-            Concept development, event identity, visual direction
-            and the creative framework for a project.
-          </p>
-        </article>
-
-        <article class="support-card reveal">
-          <span>02 / PLANNING</span>
-          <h3>Project Management</h3>
-          <p>
-            Scope definition, timelines, deliverables,
-            coordination schedules and project communication.
-          </p>
-        </article>
-
-        <article class="support-card reveal">
-          <span>03 / PRODUCTION</span>
-          <h3>Technical Coordination</h3>
-          <p>
-            Coordination of production requirements,
-            technical teams, installations and event infrastructure.
-          </p>
-        </article>
-
-        <article class="support-card reveal">
-          <span>04 / PEOPLE</span>
-          <h3>Talent & Programme</h3>
-          <p>
-            Coordination of speakers, performers, hosts,
-            programme contributors and other event participants.
-          </p>
-        </article>
-
-        <article class="support-card reveal">
-          <span>05 / COMMUNICATION</span>
-          <h3>Event Communication</h3>
-          <p>
-            Invitations, registration communication,
-            attendee information and event-related coordination.
-          </p>
-        </article>
-
-        <article class="support-card reveal">
-          <span>06 / EXPERIENCE</span>
-          <h3>Guest Experience</h3>
-          <p>
-            Planning the participant journey, hospitality touchpoints,
-            guest information and event-day assistance.
-          </p>
-        </article>
-
+        <article class="support-card reveal"><span>01 / CREATIVE</span><h3>Creative Direction</h3><p>Concept development, event identity, visual direction and the creative framework for a project.</p></article>
+        <article class="support-card reveal"><span>02 / PLANNING</span><h3>Project Management</h3><p>Scope definition, timelines, deliverables, coordination schedules and project communication.</p></article>
+        <article class="support-card reveal"><span>03 / PRODUCTION</span><h3>Technical Coordination</h3><p>Coordination of production requirements, technical teams, installations and event infrastructure.</p></article>
+        <article class="support-card reveal"><span>04 / PEOPLE</span><h3>Talent & Programme</h3><p>Coordination of speakers, performers, hosts, programme contributors and other event participants.</p></article>
+        <article class="support-card reveal"><span>05 / COMMUNICATION</span><h3>Event Communication</h3><p>Invitations, registration communication, attendee information and event-related coordination.</p></article>
+        <article class="support-card reveal"><span>06 / EXPERIENCE</span><h3>Guest Experience</h3><p>Planning the participant journey, hospitality touchpoints, guest information and event-day assistance.</p></article>
       </div>
-
     </section>
-
-    <!-- SECTORS -->
-    <section class="sectors">
-
-      <div class="reveal">
-
-        <div class="section-label">
-          Who We Work With
-        </div>
-
-        <h2 class="heading">
-          Different industries.<br>
-          <em>Different reasons to gather.</em>
-        </h2>
-
-        <p class="sectors-intro">
-          We consider the context of each organisation and audience
-          before shaping a project. Our service scope can be adapted
-          to different institutional, commercial and social settings.
-        </p>
-
-      </div>
-
+    <section class="sectors" id="sectors">
+      <div class="reveal"><div class="section-label">Who We Work With</div><h2 class="heading">Different industries.<br><em>Different reasons to gather.</em></h2><p class="sectors-intro">We consider the context of each organisation and audience before shaping a project. Our service scope can be adapted to different institutional, commercial and social settings.</p></div>
       <div class="sector-grid">
-
-        <article class="sector reveal">
-          <h3>Corporate Organisations</h3>
-          <p>
-            Business gatherings, internal events, leadership programmes
-            and stakeholder engagement.
-          </p>
-        </article>
-
-        <article class="sector reveal">
-          <h3>Brands & Businesses</h3>
-          <p>
-            Brand launches, promotional campaigns, activations
-            and experiential projects.
-          </p>
-        </article>
-
-        <article class="sector reveal">
-          <h3>Government & Institutions</h3>
-          <p>
-            Institutional programmes, public events, conferences
-            and structured civic engagements.
-          </p>
-        </article>
-
-        <article class="sector reveal">
-          <h3>Education & Academia</h3>
-          <p>
-            Campus events, annual functions, academic gatherings
-            and student-facing programmes.
-          </p>
-        </article>
-
-        <article class="sector reveal">
-          <h3>Hospitality & MICE</h3>
-          <p>
-            Meetings, delegate experiences, hospitality arrangements
-            and destination-related programmes.
-          </p>
-        </article>
-
-        <article class="sector reveal">
-          <h3>Private Clients</h3>
-          <p>
-            Weddings, milestone celebrations and personal occasions
-            requiring thoughtful coordination.
-          </p>
-        </article>
-
+        <article class="sector reveal"><h3>Corporate Organisations</h3><p>Business gatherings, internal events, leadership programmes and stakeholder engagement.</p></article>
+        <article class="sector reveal"><h3>Brands & Businesses</h3><p>Brand launches, promotional campaigns, activations and experiential projects.</p></article>
+        <article class="sector reveal"><h3>Government & Institutions</h3><p>Institutional programmes, public events, conferences and structured civic engagements.</p></article>
+        <article class="sector reveal"><h3>Education & Academia</h3><p>Campus events, annual functions, academic gatherings and student-facing programmes.</p></article>
+        <article class="sector reveal"><h3>Hospitality & MICE</h3><p>Meetings, delegate experiences, hospitality arrangements and destination-related programmes.</p></article>
+        <article class="sector reveal"><h3>Private Clients</h3><p>Weddings, milestone celebrations and personal occasions requiring thoughtful coordination.</p></article>
       </div>
-
     </section>
-
-    <!-- ENGAGEMENT -->
-    <section class="engagement">
-
-      <div class="engagement-intro reveal">
-
-        <div class="section-label">
-          How an Engagement Begins
-        </div>
-
-        <h2 class="heading">
-          Clarity first.<br>
-          <em>Then the execution.</em>
-        </h2>
-
-        <p>
-          We begin by understanding the requirement rather than
-          assuming a standard package will fit every project.
-          The proposed scope, responsibilities and commercial
-          terms are discussed before an engagement is confirmed.
-        </p>
-
-      </div>
-
+    <section class="engagement" id="approach">
+      <div class="engagement-intro reveal"><div class="section-label">How an Engagement Begins</div><h2 class="heading">Clarity first.<br><em>Then the execution.</em></h2><p>We begin by understanding the requirement rather than assuming a standard package will fit every project. The proposed scope, responsibilities and commercial terms are discussed before an engagement is confirmed.</p></div>
       <div class="engagement-steps">
-
-        <article class="engagement-step reveal">
-          <span>01 / DISCOVERY</span>
-          <h3>Understand</h3>
-          <p>
-            Discuss the objective, audience, location,
-            expected scale, timeline and initial budget.
-          </p>
-        </article>
-
-        <article class="engagement-step reveal">
-          <span>02 / PROPOSAL</span>
-          <h3>Define</h3>
-          <p>
-            Establish a suitable approach, proposed scope,
-            deliverables and commercial structure.
-          </p>
-        </article>
-
-        <article class="engagement-step reveal">
-          <span>03 / PREPARATION</span>
-          <h3>Coordinate</h3>
-          <p>
-            Align the agreed requirements, contributors,
-            timelines and operational responsibilities.
-          </p>
-        </article>
-
-        <article class="engagement-step reveal">
-          <span>04 / DELIVERY</span>
-          <h3>Execute</h3>
-          <p>
-            Coordinate the agreed workstreams and
-            event-day requirements through delivery.
-          </p>
-        </article>
-
+        <article class="engagement-step reveal"><span>01 / DISCOVERY</span><h3>Understand</h3><p>Discuss the objective, audience, location, expected scale, timeline and initial budget.</p></article>
+        <article class="engagement-step reveal"><span>02 / PROPOSAL</span><h3>Define</h3><p>Establish a suitable approach, proposed scope, deliverables and commercial structure.</p></article>
+        <article class="engagement-step reveal"><span>03 / PREPARATION</span><h3>Coordinate</h3><p>Align the agreed requirements, contributors, timelines and operational responsibilities.</p></article>
+        <article class="engagement-step reveal"><span>04 / DELIVERY</span><h3>Execute</h3><p>Coordinate the agreed workstreams and event-day requirements through delivery.</p></article>
       </div>
-
     </section>
-
-    <!-- CLOSING CTA -->
     <section class="closing" id="contact">
-
-      <div class="reveal">
-
-        <div class="section-label">
-          Let's Discuss Your Requirement
-        </div>
-
-        <h2 class="heading">
-          Have a project in mind?<br>
-          <em>Let's give it direction.</em>
-        </h2>
-
-        <p class="closing-copy">
-          Share a little about your organisation, event,
-          objectives and expected requirements. We can begin
-          with a conversation and understand whether the
-          project is a suitable fit.
-        </p>
-
-        <a
-          href="mailto:posheraempyrea@gmail.com?subject=Project%20Enquiry%20-%20Poshera%20Empyrea"
-          class="button primary"
-        >
-          Start a Project Enquiry ↗
-        </a>
-
-      </div>
-
+      <div class="reveal"><div class="section-label">Let's Discuss Your Requirement</div><h2 class="heading">Have a project in mind?<br><em>Let's give it direction.</em></h2><p class="closing-copy">Share a little about your organisation, event, objectives and expected requirements. We can begin with a conversation and understand whether the project is a suitable fit.</p><a href="enquiry.html" class="button primary">Start a Project Enquiry ↗</a></div>
     </section>
-
   </main>
-
-  <!-- FOOTER -->
   <footer>
-
     <div class="footer-main">
-
-      <div>
-
-        <a href="index.html" class="brand" aria-label="Poshera Empyrea home">
-
-          <img
-            src="poshera-emblem.png"
-            alt="Poshera Empyrea emblem"
-            class="brand-emblem"
-          >
-
-          <span class="brand-copy">
-            <strong class="brand-name">POSHERA</strong>
-            <small class="brand-subtitle">E M P Y R E A</small>
-          </span>
-
-        </a>
-
-        <p>
-          Experiences. Executed with intent.<br>
-          Event Management · Experiential · Production
-        </p>
-
-        <a
-          href="mailto:posheraempyrea@gmail.com"
-          class="footer-email"
-        >
-          posheraempyrea@gmail.com
-        </a>
-
-      </div>
-
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="index.html#industries">Industries</a>
-        <a href="index.html#approach">Our Approach</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-
+      <div><a href="index.html" class="brand" aria-label="Poshera Empyrea home"><img src="poshera-emblem.png" alt="Poshera Empyrea emblem" class="brand-emblem"><span class="brand-copy"><strong class="brand-name">POSHERA</strong><small class="brand-subtitle">E M P Y R E A</small></span></a><p>Experiences. Executed with intent.<br>Event Management · Experiential · Production</p><a href="mailto:posheraempyrea@gmail.com" class="footer-email">posheraempyrea@gmail.com</a></div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="index.html#industries">Industries</a><a href="index.html#approach">Our Approach</a><a href="enquiry.html">Enquiry</a></div>
     </div>
-
-    <div class="footer-bottom">
-
-      <span>
-        © <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.
-      </span>
-
-      <span>CRAFTED WITH INTENT.</span>
-
-    </div>
-
+    <div class="footer-bottom"><span>© <span id="year"></span> POSHERA EMPYREA. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENT.</span></div>
   </footer>
-
   <script>
-    const header = document.getElementById('header');
-    const menuToggle = document.getElementById('menuToggle');
-    const navigation = document.getElementById('navigation');
-
-    // Header on scroll
-    function updateHeader() {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-    }
-
-    window.addEventListener('scroll', updateHeader, {
-      passive: true
-    });
-
-    updateHeader();
-
-    // Mobile navigation
-    menuToggle.addEventListener('click', () => {
-
-      const isOpen = navigation.classList.toggle('open');
-
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-
-      menuToggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Close navigation' : 'Open navigation'
-      );
-
-      menuToggle.textContent = isOpen ? '×' : '☰';
-
-    });
-
-    document.querySelectorAll('#navigation a').forEach(link => {
-
-      link.addEventListener('click', () => {
-
-        navigation.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
-
-      });
-
-    });
-
-    // Reveal animation
-    const revealElements = document.querySelectorAll('.reveal');
-
-    if ('IntersectionObserver' in window) {
-
-      const observer = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-
-          }
-
-        });
-
-      }, {
-        threshold: 0.12
-      });
-
-      revealElements.forEach(element => {
-        observer.observe(element);
-      });
-
-    } else {
-
-      revealElements.forEach(element => {
-        element.classList.add('visible');
-      });
-
-    }
-
-    // Copyright year
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+    const header=document.getElementById('header');
+    const menuToggle=document.getElementById('menuToggle');
+    const navigation=document.getElementById('navigation');
+    function updateHeader(){header.classList.toggle('scrolled',window.scrollY>40)}
+    window.addEventListener('scroll',updateHeader,{passive:true});updateHeader();
+    menuToggle.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');menuToggle.textContent=isOpen?'×':'☰'});
+    document.querySelectorAll('#navigation a').forEach(link=>link.addEventListener('click',()=>{navigation.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation');menuToggle.textContent='☰'}));
+    const revealElements=document.querySelectorAll('.reveal');
+    if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});revealElements.forEach(element=>observer.observe(element))}
+    else revealElements.forEach(element=>element.classList.add('visible'));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading')},350)});
+    setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading')},3500);
   </script>
-
 </body>
 </html>
