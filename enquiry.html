@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#171715">
 
   <title>Project Enquiry | Poshera Empyrea</title>
-  <meta name="description" content="Begin a conversation with Poshera Empyrea. Share your vision for corporate events, brand experiences, conferences, celebrations and bespoke engagements.">
+  <meta name="description" content="Begin a considered conversation with Poshera Empyrea. Share your vision for corporate engagements, brand experiences, conferences, celebrations and bespoke events.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://snehsrijan.github.io/POSHERA-EMPYREA/enquiry.html">
 
@@ -61,7 +61,7 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, select, textarea {
       font: inherit;
     }
 
@@ -77,7 +77,7 @@
       top: 0;
       z-index: 1000;
       width: 100%;
-      background: rgba(17,17,15,.94);
+      background: rgba(17,17,15,.95);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(182,154,99,.16);
     }
@@ -153,7 +153,6 @@
       border: 1px solid var(--gold);
       padding: 12px 19px;
       color: var(--gold-light) !important;
-      transition: background .3s ease, color .3s ease;
     }
 
     .nav-enquiry:hover {
@@ -168,7 +167,6 @@
       color: var(--ivory);
       cursor: pointer;
       font-size: 25px;
-      line-height: 1;
       padding: 8px;
     }
 
@@ -275,10 +273,10 @@
       background: var(--gold);
     }
 
-    /* FORM */
+    /* FORM AREA */
 
     .form-section {
-      padding: 76px 0 0;
+      padding: 76px 0 85px;
       background: var(--ivory);
       color: var(--charcoal);
     }
@@ -288,7 +286,7 @@
       grid-template-columns: 1fr 1fr;
       align-items: end;
       gap: 60px;
-      margin-bottom: 34px;
+      margin-bottom: 38px;
     }
 
     .form-heading .eyebrow {
@@ -313,39 +311,279 @@
       font-weight: 300;
     }
 
-    .form-rule {
-      height: 1px;
-      background: rgba(36,35,33,.16);
-      margin-bottom: 26px;
+    .form-card {
+      background: #fbfaf7;
+      border: 1px solid rgba(36,35,33,.11);
+      box-shadow: 0 22px 65px rgba(25,23,19,.07);
     }
 
-    .form-frame {
-      width: 100%;
-      background: #fff;
-      border: 1px solid rgba(36,35,33,.10);
-      box-shadow: 0 18px 48px rgba(25,23,19,.06);
+    .form-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px 38px;
+      background: #f0ebe2;
+      border-bottom: 1px solid rgba(36,35,33,.10);
+      color: #777167;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    .form-frame iframe {
+    .form-progress span:last-child {
+      color: #94794b;
+    }
+
+    .form-content {
+      padding: 42px 48px 46px;
+    }
+
+    .form-step {
+      padding: 0 0 39px;
+      margin-bottom: 37px;
+      border-bottom: 1px solid rgba(36,35,33,.13);
+    }
+
+    .form-step:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .step-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 19px;
+      margin-bottom: 30px;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      color: #a88b57;
+      font-family: var(--heading);
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .step-heading h3 {
+      color: #292824;
+      font-family: var(--heading);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .step-heading p {
+      margin-top: 6px;
+      color: #898276;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px 26px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label,
+    .field-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #46433c;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .required {
+      color: #a27e43;
+      margin-left: 3px;
+    }
+
+    .optional {
+      color: #a49b8e;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .5px;
+      text-transform: none;
+      margin-left: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
       display: block;
       width: 100%;
-      height: 1454px;
-      border: 0;
-      background: #fff;
+      min-height: 51px;
+      padding: 13px 15px;
+      border: 1px solid #dcd6cb;
+      border-radius: 0;
+      outline: none;
+      background: #fffefa;
+      color: #302e29;
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 400;
+      transition: border-color .2s ease, box-shadow .2s ease;
     }
 
-    .form-fallback {
-      padding: 18px 20px 25px;
-      text-align: center;
-      background: var(--ivory);
-      color: #6f685d;
+    .field textarea {
+      min-height: 132px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #aaa397;
+      font-weight: 300;
+    }
+
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 42px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%238c7957' stroke-width='1.2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #a88b57;
+      box-shadow: 0 0 0 3px rgba(182,154,99,.10);
+    }
+
+    .field input:invalid:not(:placeholder-shown) {
+      border-color: #b46c5d;
+    }
+
+    .field-help {
+      display: block;
+      margin-top: 8px;
+      color: #968d80;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .phone-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 13px;
+      border: 1px solid #dcd6cb;
+      border-right: 0;
+      background: #f1ede5;
+      color: #615b50;
       font-size: 12px;
+      white-space: nowrap;
     }
 
-    .form-fallback a {
-      color: #80683d;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .phone-wrap input {
+      min-width: 0;
+    }
+
+    .form-submit-area {
+      padding-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .form-legal {
+      max-width: 440px;
+      color: #898276;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-width: 220px;
+      padding: 17px 25px;
+      border: 1px solid #a88b57;
+      background: #242321;
+      color: #e9ddc5;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: #a88b57;
+      border-color: #a88b57;
+      color: #171715;
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .submit-arrow {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 25px;
+      padding: 18px 20px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .form-status.success {
+      display: block;
+      border: 1px solid #b8c6ad;
+      background: #edf2e9;
+      color: #40533b;
+    }
+
+    .form-status.error {
+      display: block;
+      border: 1px solid #d5b5a9;
+      background: #f8eeea;
+      color: #804b3e;
+    }
+
+    .form-status strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* HONEYPOT */
+
+    .website-field {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
     }
 
     /* PRIVACY */
@@ -509,6 +747,10 @@
         gap: 35px;
       }
 
+      .form-content {
+        padding: 36px 32px 40px;
+      }
+
       .footer-main {
         gap: 35px;
       }
@@ -601,7 +843,7 @@
       }
 
       .form-section {
-        padding-top: 58px;
+        padding: 58px 0 65px;
       }
 
       .form-heading {
@@ -618,12 +860,58 @@
         font-size: 12px;
       }
 
-      .form-rule {
-        margin-bottom: 20px;
+      .form-progress {
+        padding: 16px 20px;
+        gap: 10px;
+        font-size: 8px;
+        letter-spacing: .8px;
       }
 
-      .form-frame iframe {
-        height: 1454px;
+      .form-content {
+        padding: 30px 21px 32px;
+      }
+
+      .form-step {
+        padding-bottom: 30px;
+        margin-bottom: 29px;
+      }
+
+      .step-heading {
+        gap: 13px;
+        margin-bottom: 23px;
+      }
+
+      .step-heading h3 {
+        font-size: 23px;
+      }
+
+      .step-heading p {
+        font-size: 10px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 13px;
+      }
+
+      .form-submit-area {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .submit-button {
+        width: 100%;
       }
 
       .privacy-inner {
@@ -681,6 +969,10 @@
 
       .footer-brand {
         grid-column: auto;
+      }
+
+      .form-progress {
+        font-size: 7px;
       }
     }
 
@@ -747,9 +1039,7 @@
 
           <div class="eyebrow">Private Project Enquiries</div>
 
-          <h1>
-            Begin a <em>conversation.</em>
-          </h1>
+          <h1>Begin a <em>conversation.</em></h1>
 
           <p class="hero-description">
             Every remarkable experience begins with an idea.
@@ -772,43 +1062,289 @@
 
         <div class="form-heading reveal">
           <div>
-            <div class="eyebrow">01 — Your Project</div>
+            <div class="eyebrow">A Considered Brief</div>
             <h2>Tell us what<br>you have in mind.</h2>
           </div>
 
           <p>
-            A few essentials are all we need at this stage.
-            Share the nature of your engagement, its intended
-            scale and the vision behind it. Our team will take
-            the conversation forward from there.
+            Share a few details about your engagement, its intended
+            scale and the thinking behind it. The information helps
+            us understand the brief before taking the conversation
+            forward.
           </p>
         </div>
 
-        <div class="form-rule"></div>
+        <form class="form-card" id="enquiryForm" novalidate>
 
-        <div class="form-frame reveal">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSfqzjxjf_LBZQ2pp4dTJvPDYC1INdzGd-zjhWlJCzLaKenuXg/viewform?embedded=true"
-            title="Poshera Empyrea project enquiry form"
-            width="100%"
-            height="1454"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
-            loading="lazy">
-            Loading…
-          </iframe>
-        </div>
+          <div class="form-progress">
+            <span>01 — Your Details</span>
+            <span>02 — The Engagement</span>
+            <span>03 — Project Brief</span>
+          </div>
 
-        <div class="form-fallback">
-          Having trouble viewing the form?
-          <a
-            href="https://forms.gle/KVih3MBSs551aJXE9"
-            target="_blank"
-            rel="noopener noreferrer">
-            Open the enquiry form directly
-          </a>.
-        </div>
+          <div class="form-content">
+
+            <!-- SECTION 01 -->
+
+            <section class="form-step">
+              <div class="step-heading">
+                <span class="step-number">01</span>
+                <div>
+                  <h3>Your Details</h3>
+                  <p>How may we address you and get in touch?</p>
+                </div>
+              </div>
+
+              <div class="field-grid">
+
+                <div class="field">
+                  <label for="fullName">Full Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    maxlength="120"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="role">Designation / Role <span class="optional">Optional</span></label>
+                  <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    placeholder="Your professional designation"
+                    maxlength="120">
+                </div>
+
+                <div class="field">
+                  <label for="organisation">Organisation / Company <span class="optional">Optional</span></label>
+                  <input
+                    type="text"
+                    id="organisation"
+                    name="organisation"
+                    placeholder="Company or organisation name"
+                    maxlength="160">
+                </div>
+
+                <div class="field">
+                  <label for="email">Business Email Address <span class="required">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@organisation.com"
+                    autocomplete="email"
+                    maxlength="160"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Contact Number / WhatsApp <span class="required">*</span></label>
+                  <div class="phone-wrap">
+                    <span class="phone-prefix">+91</span>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="10-digit mobile number"
+                      autocomplete="tel-national"
+                      inputmode="numeric"
+                      pattern="[0-9]{10}"
+                      maxlength="10"
+                      minlength="10"
+                      required>
+                  </div>
+                  <span class="field-help">Please enter a 10-digit Indian mobile number.</span>
+                </div>
+
+                <div class="field">
+                  <label for="projectName">Project / Event Name <span class="optional">Optional</span></label>
+                  <input
+                    type="text"
+                    id="projectName"
+                    name="projectName"
+                    placeholder="If already decided"
+                    maxlength="180">
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SECTION 02 -->
+
+            <section class="form-step">
+              <div class="step-heading">
+                <span class="step-number">02</span>
+                <div>
+                  <h3>The Engagement</h3>
+                  <p>Help us understand the nature and scale of the proposed experience.</p>
+                </div>
+              </div>
+
+              <div class="field-grid">
+
+                <div class="field">
+                  <label for="engagement">Nature of Engagement <span class="required">*</span></label>
+                  <select id="engagement" name="engagement" required>
+                    <option value="">Select an engagement type</option>
+                    <option>Corporate &amp; MICE</option>
+                    <option>Brand Experience &amp; Activation</option>
+                    <option>Product Launch</option>
+                    <option>Conference, Summit &amp; Exhibition</option>
+                    <option>Wedding &amp; Social Celebration</option>
+                    <option>Institutional &amp; Government Event</option>
+                    <option>Cultural &amp; Public Event</option>
+                    <option>Event Production &amp; Execution</option>
+                    <option>Other / Bespoke Engagement</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="location">Event City / Location <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="City, state or proposed destination"
+                    maxlength="180"
+                    required>
+                </div>
+
+                <div class="field">
+                  <label for="startDate">Proposed Event Date <span class="optional">Optional</span></label>
+                  <input
+                    type="date"
+                    id="startDate"
+                    name="startDate">
+                  <span class="field-help">If dates are flexible or undecided, you may leave this blank.</span>
+                </div>
+
+                <div class="field">
+                  <label for="attendees">Expected Number of Attendees <span class="optional">Optional</span></label>
+                  <select id="attendees" name="attendees">
+                    <option value="">Select an approximate scale</option>
+                    <option>Below 100</option>
+                    <option>100–300</option>
+                    <option>300–500</option>
+                    <option>500–1,000</option>
+                    <option>1,000–3,000</option>
+                    <option>3,000–5,000</option>
+                    <option>5,000+</option>
+                    <option>Yet to be determined</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="venueStatus">Venue Status <span class="optional">Optional</span></label>
+                  <select id="venueStatus" name="venueStatus">
+                    <option value="">Select venue status</option>
+                    <option>Venue finalised</option>
+                    <option>Shortlisted, not confirmed</option>
+                    <option>Venue assistance required</option>
+                    <option>Open to recommendations</option>
+                  </select>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SECTION 03 -->
+
+            <section class="form-step">
+              <div class="step-heading">
+                <span class="step-number">03</span>
+                <div>
+                  <h3>The Project Brief</h3>
+                  <p>Tell us what you envision and what the engagement requires.</p>
+                </div>
+              </div>
+
+              <div class="field-grid">
+
+                <div class="field full">
+                  <label for="budget">Approximate Overall Budget <span class="required">*</span></label>
+                  <select id="budget" name="budget" required>
+                    <option value="">Select an indicative budget</option>
+                    <option>Below ₹5 lakh</option>
+                    <option>₹5–10 lakh</option>
+                    <option>₹10–25 lakh</option>
+                    <option>₹25–50 lakh</option>
+                    <option>₹50 lakh–₹1 crore</option>
+                    <option>₹1 crore and above</option>
+                    <option>Budget under development</option>
+                    <option>Seeking a proposal / cost recommendation</option>
+                  </select>
+                  <span class="field-help">
+                    Please indicate the approximate overall engagement budget, including production,
+                    operations and associated requirements—not only the event management fee.
+                    If not finalised, select an appropriate option above.
+                  </span>
+                </div>
+
+                <div class="field full">
+                  <label for="brief">What would you like us to create or execute? <span class="required">*</span></label>
+                  <textarea
+                    id="brief"
+                    name="brief"
+                    placeholder="Share the purpose, vision and broad expectations for your engagement..."
+                    maxlength="4000"
+                    required></textarea>
+                </div>
+
+                <div class="field full">
+                  <label for="references">Specific Requirements, Expectations or References <span class="optional">Optional</span></label>
+                  <textarea
+                    id="references"
+                    name="references"
+                    placeholder="Mention any specific services, creative direction, production requirements, references or other details..."
+                    maxlength="4000"></textarea>
+                </div>
+
+                <div class="field full">
+                  <label for="referral">How did you hear about Poshera Empyrea? <span class="optional">Optional</span></label>
+                  <input
+                    type="text"
+                    id="referral"
+                    name="referral"
+                    placeholder="Referral, professional network, social media, search or other"
+                    maxlength="180">
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SPAM PROTECTION -->
+
+            <div class="website-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-submit-area">
+              <p class="form-legal">
+                By submitting this enquiry, you consent to Poshera Empyrea
+                using the information provided to review and respond to
+                your project requirements.
+              </p>
+
+              <button type="submit" class="submit-button" id="submitButton">
+                <span id="submitText">Submit Enquiry</span>
+                <span class="submit-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div
+              class="form-status"
+              id="formStatus"
+              role="status"
+              aria-live="polite">
+            </div>
+
+          </div>
+        </form>
 
       </div>
     </section>
@@ -896,6 +1432,11 @@
   </footer>
 
   <script>
+    // Google Apps Script web app endpoint
+
+    const SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbz2fiDg5PHyAGxBZYKUZLlftSQw3VGsNjCH-EfJ6LXoRZnzebYQe0HTmj4m7MKjDwBB/exec";
+
     // Mobile navigation
 
     const menuToggle = document.getElementById("menuToggle");
@@ -938,9 +1479,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, {
-        threshold: 0.12
-      });
+      }, { threshold: 0.12 });
 
       revealElements.forEach(function (element) {
         observer.observe(element);
@@ -950,6 +1489,109 @@
         element.classList.add("visible");
       });
     }
+
+    // Contact number validation
+
+    const phoneInput = document.getElementById("phone");
+
+    phoneInput.addEventListener("input", function () {
+      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Prevent selecting a date in the past
+
+    const dateInput = document.getElementById("startDate");
+    const today = new Date();
+    const localToday = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = localToday;
+
+    // Enquiry submission
+
+    const enquiryForm = document.getElementById("enquiryForm");
+    const submitButton = document.getElementById("submitButton");
+    const submitText = document.getElementById("submitText");
+    const formStatus = document.getElementById("formStatus");
+
+    enquiryForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      if (!enquiryForm.reportValidity()) {
+        return;
+      }
+
+      const phone = phoneInput.value.trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        phoneInput.setCustomValidity("Please enter a valid 10-digit mobile number.");
+        phoneInput.reportValidity();
+        phoneInput.setCustomValidity("");
+        return;
+      }
+
+      if (document.getElementById("website").value.trim() !== "") {
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitText.textContent = "Submitting...";
+
+      const formData = new FormData(enquiryForm);
+
+      // The backend expects the contact number with its country code.
+      formData.set("phone", "+91" + phone);
+
+      // The agreed brief uses one proposed event date.
+      // The backend stores this in its Event Start Date column.
+      formData.set("endDate", "");
+
+      const payload = new URLSearchParams();
+
+      formData.forEach(function (value, key) {
+        payload.append(key, value);
+      });
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: payload
+        });
+
+        formStatus.className = "form-status success";
+        formStatus.innerHTML =
+          "<strong>Thank you. Your enquiry has been sent.</strong>" +
+          "Your project details have been submitted. Our team will review " +
+          "the information and get in touch using the contact details provided. " +
+          "For any immediate assistance, write to " +
+          "<a href='mailto:posheraempyrea@gmail.com'>posheraempyrea@gmail.com</a>.";
+
+        enquiryForm.reset();
+
+        document.getElementById("project-enquiry").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      } catch (error) {
+        console.error("Enquiry submission error:", error);
+
+        formStatus.className = "form-status error";
+        formStatus.innerHTML =
+          "<strong>We could not send your enquiry.</strong>" +
+          "Please check your internet connection and try again. " +
+          "You may also contact us at " +
+          "<a href='mailto:posheraempyrea@gmail.com'>posheraempyrea@gmail.com</a>.";
+      } finally {
+        submitButton.disabled = false;
+        submitText.textContent = "Submit Enquiry";
+      }
+    });
   </script>
 
 </body>
